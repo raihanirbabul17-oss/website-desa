@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Resmi Desa</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-emerald-800 text-white sticky top-0 z-50 shadow">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="font-bold text-lg tracking-wide">PEMERINTAH DESA</div>
+      <div class="hidden md:flex space-x-6 text-sm items-center">
+        <a href="#berita" class="hover:text-amber-300">Berita</a>
+        <a href="#layanan" class="bg-amber-400 text-emerald-950 font-semibold px-3 py-1.5 rounded-lg">Layanan Surat</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="bg-gradient-to-br from-emerald-900 to-emerald-700 text-white py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <span class="bg-amber-400/20 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full">Portal Resmi Digital Desa</span>
+      <h1 class="text-3xl md:text-5xl font-bold mt-4 leading-tight">Pelayanan Cepat, Transparan & Mandiri</h1>
+      <p class="text-emerald-100 mt-3 max-w-xl">Akses informasi desa dan pengajuan surat keterangan secara online dari rumah.</p>
+      <div class="mt-6">
+        <a href="#layanan" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-5 py-3 rounded-xl transition inline-block">Ajukan Surat Online</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Berita Desa -->
+  <section id="berita" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-bold text-emerald-900 mb-6">Kabar & Pengumuman Desa</h2>
+    <div id="list-berita" class="grid md:grid-cols-3 gap-6">
+      <p class="text-slate-500 text-sm">Memuat berita dari database...</p>
+    </div>
+  </section>
+
+  <!-- Formulir Layanan Surat -->
+  <section id="layanan" class="bg-emerald-50 py-12 px-4 border-t border-emerald-100">
+    <div class="max-w-xl mx-auto bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="text-2xl font-bold text-emerald-900">Layanan Surat & Pengaduan</h2>
+      <p class="text-sm text-slate-500 mt-1">Isi data di bawah ini untuk memproses permohonan Anda.</p>
+      <form id="form-layanan" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Jenis Layanan</label>
+          <select id="jenis_layanan" class="w-full border rounded-lg p-2.5 text-sm">
+            <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
+            <option value="Surat Keterangan Usaha">Surat Keterangan Usaha</option>
+            <option value="Surat Keterangan Tidak Mampu">Surat Keterangan Tidak Mampu</option>
+            <option value="Pengaduan Warga">Pengaduan / Aspirasi Warga</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Nama Lengkap (Sesuai KTP)</label>
+          <input type="text" id="nama_pemohon" required class="w-full border rounded-lg p-2.5 text-sm">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">NIK (16 Digit)</label>
+          <input type="text" id="nik" required maxlength="16" class="w-full border rounded-lg p-2.5 text-sm">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Nomor WhatsApp Aktif</label>
+          <input type="text" id="no_wa" required placeholder="08..." class="w-full border rounded-lg p-2.5 text-sm">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Keperluan / Keterangan</label>
+          <textarea id="keterangan" rows="3" class="w-full border rounded-lg p-2.5 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl transition">Kirim Permohonan</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="js/supabase.js"></script>
+  <script>
+    async function muatBerita() {
+      const { data, error } = await supabaseClient.from('berita').select('*').order('created_at', { ascending: false }).limit(6);
+      const wadah = document.getElementById('list-berita');
+      if (error || !data || data.length === 0) {
+        wadah.innerHTML = '<p class="text-slate-500 text-sm col-span-3">Belum ada berita yang dipublikasikan.</p>';
+        return;
+      }
+      wadah.innerHTML = data.map(item => `
+        <article class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden p-5">
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">${item.kategori}</span>
+          <h3 class="font-bold text-lg mt-2 text-slate-900">${item.judul}</h3>
+          <p class="text-sm text-slate-600 mt-2">${item.ringkasan || item.isi}</p>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('form-layanan').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        jenis_layanan: document.getElementById('jenis_layanan').value,
+        nama_pemohon: document.getElementById('nama_pemohon').value,
+        nik: document.getElementById('nik').value,
+        no_wa: document.getElementById('no_wa').value,
+        keterangan: document.getElementById('keterangan').value
+      };
+      const { error } = await supabaseClient.from('layanan_warga').insert([payload]);
+      if (error) {
+        alert('Gagal mengirim: ' + error.message);
+      } else {
+        alert('Permohonan berhasil dikirim!');
+        e.target.reset();
+      }
+    });
+
+    muatBerita();
+  </script>
+</body>
+</html>
