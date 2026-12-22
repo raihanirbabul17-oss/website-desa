@@ -25,10 +25,12 @@
     .section { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
     .section-title { font-size: 24px; font-weight: 800; color: #064e3b; margin-bottom: 24px; }
     .grid-berita { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .card { background: white; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card { background: white; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
     .tag { font-size: 12px; font-weight: 700; color: #047857; background: #ecfdf5; padding: 4px 10px; border-radius: 6px; display: inline-block; }
     .card h3 { font-size: 18px; margin-top: 10px; color: #0f172a; }
     .card p { font-size: 14px; color: #475569; margin-top: 8px; }
+    .read-more { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; color: #047857; }
     .layanan-bg { background-color: #ecfdf5; border-top: 1px solid #d1fae5; padding: 48px 24px; }
     .form-box { max-width: 560px; margin: 0 auto; background: white; padding: 32px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
     .form-group { margin-top: 16px; }
@@ -36,6 +38,10 @@
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
     button[type="submit"] { width: 100%; margin-top: 20px; background-color: #047857; color: white; font-weight: 700; padding: 12px; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; }
     button[type="submit"]:hover { background-color: #065f46; }
+    /* Modal Baca Berita */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; padding: 20px; align-items: center; justify-content: center; }
+    .modal-box { background: white; max-width: 650px; width: 100%; border-radius: 16px; padding: 28px; max-height: 85vh; overflow-y: auto; }
+    .btn-close { background: #e2e8f0; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 20px; }
   </style>
 </head>
 <body>
@@ -46,6 +52,7 @@
       <div class="nav-links">
         <a href="#berita">Berita</a>
         <a href="#layanan" class="btn-nav">Layanan Surat</a>
+        <a href="admin.html" style="font-size:12px; opacity:0.85;">Admin</a>
       </div>
     </div>
   </nav>
@@ -65,6 +72,16 @@
       <p style="color:#64748b; font-size:14px;">Memuat berita dari database...</p>
     </div>
   </section>
+
+  <!-- Pop-up Baca Berita Lengkap -->
+  <div id="modal-berita" class="modal-bg" onclick="if(event.target===this) tutupModal()">
+    <div class="modal-box">
+      <span id="modal-kategori" class="tag"></span>
+      <h2 id="modal-judul" style="margin-top:10px; color:#0f172a;"></h2>
+      <p id="modal-isi" style="margin-top:14px; color:#334155; white-space:pre-line;"></p>
+      <button class="btn-close" onclick="tutupModal()">Tutup</button>
+    </div>
+  </div>
 
   <section id="layanan" class="layanan-bg">
     <div class="form-box">
@@ -106,20 +123,40 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4aHlka2FxaXlyaWt6eHJncnFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQ0NjgsImV4cCI6MjExMzM3MDQ2OH0._hEEVko4x1SeK1ihjd0jdjuaLEbTTtuwa6lirmR717Q'.trim();
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    let dataBerita = [];
+
     async function muatBerita() {
       const wadah = document.getElementById('list-berita');
-      const { data, error } = await supabaseClient.from('berita').select('*').order('created_at', { ascending: false }).limit(6);
-      if (error || !data || data.length === 0) {
+      const { data, error } = await supabaseClient.from('berita').select('*').order('id', { ascending: false }).limit(6);
+      if (error) {
+        wadah.innerHTML = `<p style="color:#dc2626; font-size:14px;">Gagal memuat berita: ${error.message}</p>`;
+        return;
+      }
+      if (!data || data.length === 0) {
         wadah.innerHTML = '<p style="color:#64748b; font-size:14px;">Belum ada berita yang dipublikasikan.</p>';
         return;
       }
-      wadah.innerHTML = data.map(item => `
-        <article class="card">
-          <span class="tag">${item.kategori}</span>
+      dataBerita = data;
+      wadah.innerHTML = data.map((item, idx) => `
+        <article class="card" onclick="bukaBerita(${idx})">
+          <span class="tag">${item.kategori || 'Berita Desa'}</span>
           <h3>${item.judul}</h3>
-          <p>${item.ringkasan || item.isi}</p>
+          <p>${(item.isi || '').substring(0, 120)}...</p>
+          <span class="read-more">Baca selengkapnya →</span>
         </article>
       `).join('');
+    }
+
+    function bukaBerita(idx) {
+      const item = dataBerita[idx];
+      document.getElementById('modal-kategori').textContent = item.kategori || 'Berita Desa';
+      document.getElementById('modal-judul').textContent = item.judul;
+      document.getElementById('modal-isi').textContent = item.isi || '';
+      document.getElementById('modal-berita').style.display = 'flex';
+    }
+
+    function tutupModal() {
+      document.getElementById('modal-berita').style.display = 'none';
     }
 
     document.getElementById('form-layanan').addEventListener('submit', async (e) => {
