@@ -9,6 +9,13 @@ function pindahMenu(idPanel, tombol) {
   tombol.classList.add('active');
 }
 
+function formatNomorWA(no) {
+  if (!no) return '';
+  let bersih = no.replace(/[^0-9]/g, '');
+  if (bersih.startsWith('0')) bersih = '62' + bersih.slice(1);
+  return bersih;
+}
+
 async function cekSesi() {
   const { data: { session } } = await db.auth.getSession();
   const loginBox = document.getElementById('login-section');
@@ -17,6 +24,7 @@ async function cekSesi() {
     loginBox.classList.add('hidden');
     dashBox.classList.remove('hidden');
     muatLayanan();
+    muatArsipSurat();
     muatDaftarBerita();
     muatDaftarUMKM();
     muatPengaturan();
@@ -74,50 +82,156 @@ document.querySelectorAll('.form-pengaturan').forEach(form => {
   });
 });
 
-// Layanan Surat
+// 1. Layanan Surat & Pengaduan Masuk (layanan_warga)
 async function muatLayanan() {
-  const { data } = await db.from('layanan_warga').select('*').order('id', { ascending: false });
+  const { data, error } = await db.from('layanan_warga').select('*').order('id', { ascending: false });
   const tbody = document.getElementById('tabel-layanan');
+  if (!tbody) return;
   tbody.innerHTML = '';
+
+  if (error) {
+    const c = tbody.insertRow().insertCell();
+    c.colSpan = 5;
+    c.textContent = 'Gagal memuat data: ' + error.message;
+    return;
+  }
+
   if (!data || data.length === 0) {
     const c = tbody.insertRow().insertCell();
     c.colSpan = 5;
     c.textContent = 'Belum ada permohonan masuk.';
     return;
   }
+
   data.forEach(item => {
     const r = tbody.insertRow();
-    r.insertCell().innerHTML = '<strong>' + item.nama_pemohon + '</strong><br><small>NIK: ' + item.nik + '</small>';
+    r.insertCell().innerHTML = '<strong>' + item.nama_pemohon + '</strong><br><small style="color:#64748b;">NIK: ' + item.nik + '</small>';
     r.insertCell().textContent = item.jenis_layanan;
     r.insertCell().textContent = item.keterangan || '-';
-
-    const cStatus = r.insertCell();
-    const span = document.createElement('span');
-    span.className = 'badge ' + (item.status === 'Selesai' ? 'badge-done' : 'badge-wait');
-    span.textContent = item.status;
-    cStatus.appendChild(span);
+    r.insertCell().textContent = item.no_wa || '-';
 
     const cAksi = r.insertCell();
-    const btnDone = document.createElement('button');
-    btnDone.className = 'btn-sm btn-blue';
-    btnDone.textContent = 'Selesai';
-    btnDone.onclick = () => ubahStatus(item.id, 'Selesai');
-    cAksi.appendChild(btnDone);
+    const isPengaduan = item.jenis_layanan === 'Pengaduan Warga';
+    const waNum = formatNomorWA(item.no_wa);
 
-    const waNum = (item.no_wa || '').replace(/^0/, '62').replace(/[^0-9]/g, '');
-    const pesan = encodeURIComponent('Halo ' + item.nama_pemohon + ', permohonan ' + item.jenis_layanan + ' Anda telah diproses Pemerintah Desa.');
-    const linkWa = document.createElement('a');
-    linkWa.className = 'btn-wa';
-    linkWa.href = 'https://' + 'wa.me/' + waNum + '?text=' + pesan;
-    linkWa.target = '_blank';
-    linkWa.textContent = 'Hubungi WA';
-    cAksi.appendChild(linkWa);
+    if (!isPengaduan) {
+      const btnPdf = document.createElement('button');
+      btnPdf.type = 'button';
+      btnPdf.className = 'btn-sm btn-blue';
+      btnPdf.textContent = 'Setujui & Buat PDF';
+      btnPdf.onclick = () => prosesTerbitkanSurat(item);
+      cAksi.appendChild(btnPdf);
+    } else if (waNum) {
+      const pesan = encodeURIComponent('Halo ' + item.nama_pemohon + ', terima kasih atas pengaduan/aspirasi Anda kepada Pemerintah Desa.');
+      const linkWa = document.createElement('a');
+      linkWa.className = 'btn-wa';
+      linkWa.href = 'https://' + 'wa.me/' + waNum + '?text=' + pesan;
+      linkWa.target = '_blank';
+      linkWa.textContent = 'Balas WA';
+      cAksi.appendChild(linkWa);
+    }
+
+    const btnHapus = document.createElement('button');
+    btnHapus.type = 'button';
+    btnHapus.className = 'btn-sm btn-red';
+    btnHapus.textContent = isPengaduan ? 'Selesai' : 'Hapus';
+    btnHapus.onclick = () => hapusPermohonan(item.id);
+    cAksi.appendChild(btnHapus);
   });
 }
 
-async function ubahStatus(id, statusBaru) {
-  await db.from('layanan_warga').update({ status: statusBaru }).eq('id', id);
+// Proses Setujui & Pindahkan ke surat_keterangan (status: pending -> Apps Script buat PDF)
+async function prosesTerbitkanSurat(item) {
+  const tahun = new Date().getFullYear();
+  const noDefault = '470/' + String(item.id).padStart(3, '0') + '/DS/' + tahun;
+  const noSurat = prompt('Konfirmasi Nomor Surat Resmi:', noDefault);
+  if (!noSurat) return;
+
+  const { error } = await db.from('surat_keterangan').insert([{
+    no_surat: noSurat,
+    nik: item.nik,
+    nama_pemohon: item.nama_pemohon,
+    jenis_surat: item.jenis_layanan,
+    keperluan: item.keterangan,
+    no_wa: item.no_wa || '',
+    status: 'pending'
+  }]);
+
+  if (error) {
+    alert('Gagal menerbitkan surat: ' + error.message);
+    return;
+  }
+
+  await db.from('layanan_warga').delete().eq('id', item.id);
+  alert('Berhasil! Surat masuk antrean cetak PDF otomatis. Tunggu ±1 menit lalu klik Refresh.');
   muatLayanan();
+  muatArsipSurat();
+}
+
+async function hapusPermohonan(id) {
+  if (!confirm('Hapus data permohonan ini?')) return;
+  await db.from('layanan_warga').delete().eq('id', id);
+  muatLayanan();
+}
+
+// 2. Arsip Surat Diterbitkan & Link PDF (surat_keterangan)
+async function muatArsipSurat() {
+  const tbody = document.getElementById('tabel-arsip-surat');
+  if (!tbody) return;
+
+  const { data, error } = await db.from('surat_keterangan').select('*').order('id', { ascending: false });
+  tbody.innerHTML = '';
+
+  if (error) {
+    const c = tbody.insertRow().insertCell();
+    c.colSpan = 5;
+    c.textContent = 'Gagal memuat arsip: ' + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    const c = tbody.insertRow().insertCell();
+    c.colSpan = 5;
+    c.textContent = 'Belum ada surat yang diterbitkan.';
+    return;
+  }
+
+  data.forEach(s => {
+    const r = tbody.insertRow();
+    r.insertCell().innerHTML = '<strong>' + (s.no_surat || '-') + '</strong>';
+    r.insertCell().innerHTML = s.nama_pemohon + '<br><small style="color:#64748b;">NIK: ' + s.nik + '</small>';
+    r.insertCell().textContent = s.jenis_surat;
+
+    const siap = s.status === 'selesai' && s.file_url;
+    const cStatus = r.insertCell();
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + (siap ? 'badge-done' : 'badge-wait');
+    badge.textContent = siap ? 'Selesai (PDF Siap)' : 'Memproses PDF...';
+    cStatus.appendChild(badge);
+
+    const cAksi = r.insertCell();
+    if (siap) {
+      const linkPdf = document.createElement('a');
+      linkPdf.className = 'btn-sm btn-blue';
+      linkPdf.href = s.file_url;
+      linkPdf.target = '_blank';
+      linkPdf.textContent = 'Unduh PDF';
+      cAksi.appendChild(linkPdf);
+
+      const waNum = formatNomorWA(s.no_wa);
+      if (waNum) {
+        const teksWA = 'Halo Sdr/i *' + s.nama_pemohon + '*,\n\nPengajuan *' + s.jenis_surat + '* (No: ' + s.no_surat + ') telah selesai diterbitkan oleh Pemerintah Desa.\n\nSilakan unduh file PDF surat Anda melalui tautan berikut:\n' + s.file_url + '\n\nTerima kasih.';
+        const linkWa = document.createElement('a');
+        linkWa.className = 'btn-wa';
+        linkWa.href = 'https://' + 'wa.me/' + waNum + '?text=' + encodeURIComponent(teksWA);
+        linkWa.target = '_blank';
+        linkWa.textContent = 'Kirim WA';
+        cAksi.appendChild(linkWa);
+      }
+    } else {
+      cAksi.innerHTML = '<small style="color:#64748b;">Tunggu ±1 menit</small>';
+    }
+  });
 }
 
 // Berita
@@ -159,41 +273,3 @@ document.getElementById('form-umkm').addEventListener('submit', async (e) => {
   const { error } = await db.from('umkm').insert([{
     nama_produk: document.getElementById('nama_produk').value,
     pemilik: document.getElementById('pemilik_umkm').value,
-    harga: parseInt(document.getElementById('harga_umkm').value, 10),
-    no_wa: document.getElementById('wa_umkm').value,
-    foto_url: document.getElementById('foto_umkm').value || null
-  }]);
-  if (error) alert('Gagal: ' + error.message);
-  else { alert('Produk UMKM berhasil ditambahkan!'); e.target.reset(); muatDaftarUMKM(); }
-});
-
-async function muatDaftarUMKM() {
-  const { data } = await db.from('umkm').select('id, nama_produk, harga').order('id', { ascending: false });
-  const tbody = document.getElementById('tabel-umkm');
-  tbody.innerHTML = '';
-  if (!data || data.length === 0) {
-    const c = tbody.insertRow().insertCell();
-    c.colSpan = 3;
-    c.textContent = 'Belum ada produk.';
-    return;
-  }
-  data.forEach(u => {
-    const r = tbody.insertRow();
-    r.insertCell().textContent = u.nama_produk;
-    r.insertCell().textContent = 'Rp ' + u.harga;
-    const btn = document.createElement('button');
-    btn.className = 'btn-sm btn-red';
-    btn.textContent = 'Hapus';
-    btn.onclick = () => hapusData('umkm', u.id);
-    r.insertCell().appendChild(btn);
-  });
-}
-
-async function hapusData(tabel, id) {
-  if (!confirm('Yakin ingin menghapus data ini?')) return;
-  await db.from(tabel).delete().eq('id', id);
-  if (tabel === 'berita') muatDaftarBerita();
-  if (tabel === 'umkm') muatDaftarUMKM();
-}
-
-cekSesi();
