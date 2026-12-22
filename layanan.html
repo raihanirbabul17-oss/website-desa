@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan Surat & Pengaduan - Pemerintah Desa</title>
+  <script>
+    document.write('<scr' + 'ipt src="https://cdn.' + 'jsdelivr.net/npm/@supabase/' + 'supabase-js@2"></scr' + 'ipt>');
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
+    nav { background-color: #065f46; color: white; padding: 16px 24px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 18px; color: #ffffff; text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { color: #ffffff; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: #fcd34d; }
+    .nav-links a.btn-nav { background-color: #fbbf24; color: #064e3b; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
+    .page-header { background: linear-gradient(135deg, #064e3b, #047857); color: white; padding: 48px 24px; }
+    .page-header-inner { max-width: 1100px; margin: 0 auto; }
+    .page-header h1 { font-size: 30px; font-weight: 800; }
+    .page-header p { color: #d1fae5; margin-top: 6px; font-size: 15px; }
+    .section { max-width: 640px; margin: 0 auto; padding: 48px 24px; }
+    .form-box { background: white; padding: 32px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+    .form-group { margin-top: 16px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #047857; box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12); }
+    button[type="submit"] { width: 100%; margin-top: 22px; background-color: #047857; color: white; font-weight: 700; padding: 13px; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; }
+    button[type="submit"]:hover { background-color: #065f46; }
+    button[type="submit"]:disabled { background-color: #94a3b8; cursor: not-allowed; }
+    footer { background-color: #064e3b; color: #a7f3d0; text-align: center; padding: 24px; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">PEMERINTAH DESA</a>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="transparansi.html">APBDes</a>
+        <a href="umkm.html">UMKM</a>
+        <a href="berita.html">Berita</a>
+        <a href="layanan.html" class="btn-nav">Layanan Surat</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Layanan Surat & Pengaduan Online</h1>
+      <p>Ajukan surat keterangan administrasi desa atau sampaikan laporan aspirasi warga secara daring.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="form-box">
+      <h2 style="font-size:20px; color:#064e3b; margin-bottom:4px;">Formulir Permohonan Warga</h2>
+      <p style="font-size:14px; color:#64748b;">Pastikan NIK dan nomor WhatsApp aktif agar petugas desa dapat menghubungi Anda.</p>
+      <form id="form-layanan">
+        <div class="form-group">
+          <label for="jenis_layanan">Jenis Layanan</label>
+          <select id="jenis_layanan">
+            <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
+            <option value="Surat Keterangan Usaha">Surat Keterangan Usaha</option>
+            <option value="Surat Keterangan Tidak Mampu">Surat Keterangan Tidak Mampu</option>
+            <option value="Surat Pengantar SKCK">Surat Pengantar SKCK</option>
+            <option value="Pengaduan Warga">Pengaduan / Aspirasi Warga</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="nama_pemohon">Nama Lengkap (Sesuai KTP)</label>
+          <input type="text" id="nama_pemohon" required placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label for="nik">NIK (16 Digit)</label>
+          <input type="text" id="nik" required maxlength="16" placeholder="Contoh: 3301xxxxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label for="no_wa">Nomor WhatsApp Aktif</label>
+          <input type="text" id="no_wa" required placeholder="Contoh: 0812xxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label for="keterangan">Keperluan / Detail Keterangan</label>
+          <textarea id="keterangan" rows="4" placeholder="Tuliskan keperluan pengajuan surat atau rincian pengaduan Anda"></textarea>
+        </div>
+        <button type="submit" id="btn-submit">Kirim Permohonan</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Pemerintah Desa. Sistem Informasi & Pelayanan Digital Desa.
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://' + 'hxhydkaqiyrikzxrgrqp.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4aHlka2FxaXlyaWt6eHJncnFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQ0NjgsImV4cCI6MjExMzM3MDQ2OH0._hEEVko4x1SeK1ihjd0jdjuaLEbTTtuwa6lirmR717Q'.trim();
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    document.getElementById('form-layanan').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim permohonan...';
+
+      const payload = {
+        jenis_layanan: document.getElementById('jenis_layanan').value,
+        nama_pemohon: document.getElementById('nama_pemohon').value,
+        nik: document.getElementById('nik').value,
+        no_wa: document.getElementById('no_wa').value,
+        keterangan: document.getElementById('keterangan').value
+      };
+
+      const { error } = await supabaseClient.from('layanan_warga').insert([payload]);
+
+      btn.disabled = false;
+      btn.textContent = 'Kirim Permohonan';
+
+      if (error) {
+        alert('Gagal mengirim: ' + error.message);
+      } else {
+        alert('Permohonan berhasil dikirim! Perangkat desa akan segera memprosesnya.');
+        e.target.reset();
+      }
+    });
+  </script>
+</body>
+</html>
