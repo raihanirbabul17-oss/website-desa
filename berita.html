@@ -4,39 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Berita & Pengumuman - Pemerintah Desa</title>
+  <link rel="stylesheet" href="css/style.css">
   <script>
     document.write('<scr' + 'ipt src="https://cdn.' + 'jsdelivr.net/npm/@supabase/' + 'supabase-js@2"></scr' + 'ipt>');
   </script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
-    nav { background-color: #065f46; color: white; padding: 16px 24px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { font-weight: 800; font-size: 18px; color: #ffffff; text-decoration: none; }
-    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
-    .nav-links a { color: #ffffff; text-decoration: none; font-weight: 600; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: #fcd34d; }
-    .nav-links a.btn-nav { background-color: #fbbf24; color: #064e3b; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
-    .page-header { background: linear-gradient(135deg, #064e3b, #047857); color: white; padding: 48px 24px; }
-    .page-header-inner { max-width: 1100px; margin: 0 auto; }
-    .page-header h1 { font-size: 30px; font-weight: 800; }
-    .page-header p { color: #d1fae5; margin-top: 6px; font-size: 15px; }
-    .section { max-width: 1100px; margin: 0 auto; padding: 48px 24px; min-height: 60vh; }
-    .grid-berita { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .card { background: white; border-radius: 14px; padding: 22px; border: 1px solid #e2e8f0; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); border-color: #10b981; }
-    .tag { font-size: 12px; font-weight: 700; color: #047857; background: #ecfdf5; padding: 4px 10px; border-radius: 6px; display: inline-block; }
-    .card h3 { font-size: 18px; margin-top: 10px; color: #0f172a; }
-    .card p { font-size: 14px; color: #475569; margin-top: 8px; }
-    .read-more { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 700; color: #047857; }
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 100; padding: 20px; align-items: center; justify-content: center; }
-    .modal-box { background: white; max-width: 680px; width: 100%; border-radius: 16px; padding: 28px; max-height: 85vh; overflow-y: auto; }
-    .btn-close { background: #065f46; color: white; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 22px; }
-    footer { background-color: #064e3b; color: #a7f3d0; text-align: center; padding: 24px; font-size: 13px; }
-  </style>
 </head>
 <body>
 
+  <!-- Navigasi -->
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="brand">PEMERINTAH DESA</a>
@@ -51,6 +26,7 @@
     </div>
   </nav>
 
+  <!-- Header Halaman -->
   <div class="page-header">
     <div class="page-header-inner">
       <h1>Kabar & Pengumuman Desa</h1>
@@ -58,12 +34,14 @@
     </div>
   </div>
 
-  <section class="section">
+  <!-- Daftar Berita -->
+  <section class="section" style="min-height: 55vh;">
     <div id="list-berita" class="grid-berita">
       <p style="color:#64748b; font-size:14px;">Memuat seluruh berita...</p>
     </div>
   </section>
 
+  <!-- Pop-up Baca Berita Lengkap -->
   <div id="modal-berita" class="modal-bg" onclick="if(event.target===this) tutupModal()">
     <div class="modal-box">
       <span id="modal-kategori" class="tag"></span>
@@ -73,10 +51,11 @@
     </div>
   </div>
 
-    <div id="footer-desa"></div>
+  <!-- Footer Terpisah -->
+  <div id="footer-desa"></div>
   <script src="js/footer.js"></script>
 
-
+  <!-- Koneksi & Skrip Muat Berita -->
   <script>
     const SUPABASE_URL = 'https://' + 'hxhydkaqiyrikzxrgrqp.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4aHlka2FxaXlyaWt6eHJncnFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQ0NjgsImV4cCI6MjExMzM3MDQ2OH0._hEEVko4x1SeK1ihjd0jdjuaLEbTTtuwa6lirmR717Q'.trim();
@@ -86,11 +65,21 @@
 
     async function muatSemuaBerita() {
       const wadah = document.getElementById('list-berita');
-      const { data, error } = await supabaseClient.from('berita').select('*').order('id', { ascending: false });
-      if (error || !data || data.length === 0) {
+      const { data, error } = await supabaseClient
+        .from('berita')
+        .select('*')
+        .order('id', { ascending: false });
+
+      if (error) {
+        wadah.innerHTML = `<p style="color:#dc2626; font-size:14px;">Gagal memuat berita: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
         wadah.innerHTML = '<p style="color:#64748b; font-size:14px;">Belum ada berita yang dipublikasikan.</p>';
         return;
       }
+
       dataBerita = data;
       wadah.innerHTML = data.map((item, idx) => {
         const ringkas = (item.isi || '').length > 140 ? (item.isi || '').substring(0, 140) + '...' : (item.isi || '');
