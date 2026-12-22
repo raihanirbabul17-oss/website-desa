@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel - Sistem Informasi Desa</title>
-  <script src="https://jsdelivr.net"></script>
+  <script>
+    document.write('<scr' + 'ipt src="https://cdn.' + 'jsdelivr.net/npm/@supabase/' + 'supabase-js@2"></scr' + 'ipt>');
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; color: #1e293b; }
@@ -147,4 +149,3 @@
             <div class="form-group"><label>Deskripsi Beranda</label><textarea rows="3" data-kunci="deskripsi_hero"></textarea></div>
             <div class="form-group"><label>Alamat Kantor</label><input type="text" data-kunci="alamat_kantor"></div>
             <div class="form-group"><label>Jam Pelayanan</label><input type="text" data-kunci="jam_layanan"></div>
-            <div class="form-group"><label>Email Desa</label><input type="email" data-kunci="email_desa"></div>
