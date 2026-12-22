@@ -2,10 +2,10 @@ const SUPABASE_URL = 'https://' + 'hxhydkaqiyrikzxrgrqp.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4aHlka2FxaXlyaWt6eHJncnFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQ0NjgsImV4cCI6MjExMzM3MDQ2OH0._hEEVko4x1SeK1ihjd0jdjuaLEbTTtuwa6lirmR717Q'.trim();
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-function bukaTab(idTab, tombol) {
-  document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-  document.getElementById(idTab).classList.remove('hidden');
+function pindahMenu(idPanel, tombol) {
+  document.querySelectorAll('.panel-menu').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById(idPanel).classList.remove('hidden');
   tombol.classList.add('active');
 }
 
@@ -19,6 +19,7 @@ async function cekSesi() {
     muatLayanan();
     muatDaftarBerita();
     muatDaftarUMKM();
+    muatPengaturan();
   } else {
     loginBox.classList.remove('hidden');
     dashBox.classList.add('hidden');
@@ -39,11 +40,8 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
   btn.textContent = 'Masuk Dashboard';
   btn.disabled = false;
 
-  if (error) {
-    alert('Login gagal: ' + error.message);
-  } else {
-    cekSesi();
-  }
+  if (error) alert('Login gagal: ' + error.message);
+  else cekSesi();
 });
 
 document.getElementById('btn-logout').addEventListener('click', async () => {
@@ -51,13 +49,38 @@ document.getElementById('btn-logout').addEventListener('click', async () => {
   cekSesi();
 });
 
+// Muat dan Simpan Pengaturan Teks Website
+async function muatPengaturan() {
+  const { data } = await db.from('pengaturan_desa').select('*');
+  if (!data) return;
+  const mapData = {};
+  data.forEach(row => { mapData[row.kunci] = row.nilai; });
+  document.querySelectorAll('[data-kunci]').forEach(input => {
+    const k = input.getAttribute('data-kunci');
+    if (mapData[k] !== undefined) input.value = mapData[k];
+  });
+}
+
+document.querySelectorAll('.form-pengaturan').forEach(form => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const updates = [];
+    form.querySelectorAll('[data-kunci]').forEach(input => {
+      updates.push({ kunci: input.getAttribute('data-kunci'), nilai: input.value });
+    });
+    const { error } = await db.from('pengaturan_desa').upsert(updates);
+    if (error) alert('Gagal menyimpan: ' + error.message);
+    else alert('Perubahan berhasil disimpan ke website!');
+  });
+});
+
+// Layanan Surat
 async function muatLayanan() {
   const { data } = await db.from('layanan_warga').select('*').order('id', { ascending: false });
   const tbody = document.getElementById('tabel-layanan');
   tbody.innerHTML = '';
   if (!data || data.length === 0) {
-    const r = tbody.insertRow();
-    const c = r.insertCell();
+    const c = tbody.insertRow().insertCell();
     c.colSpan = 5;
     c.textContent = 'Belum ada permohonan masuk.';
     return;
@@ -97,6 +120,7 @@ async function ubahStatus(id, statusBaru) {
   muatLayanan();
 }
 
+// Berita
 document.getElementById('form-berita').addEventListener('submit', async (e) => {
   e.preventDefault();
   const { error } = await db.from('berita').insert([{
@@ -113,8 +137,7 @@ async function muatDaftarBerita() {
   const tbody = document.getElementById('tabel-berita');
   tbody.innerHTML = '';
   if (!data || data.length === 0) {
-    const r = tbody.insertRow();
-    const c = r.insertCell();
+    const c = tbody.insertRow().insertCell();
     c.colSpan = 2;
     c.textContent = 'Belum ada berita.';
     return;
@@ -130,6 +153,7 @@ async function muatDaftarBerita() {
   });
 }
 
+// UMKM
 document.getElementById('form-umkm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const { error } = await db.from('umkm').insert([{
@@ -148,8 +172,7 @@ async function muatDaftarUMKM() {
   const tbody = document.getElementById('tabel-umkm');
   tbody.innerHTML = '';
   if (!data || data.length === 0) {
-    const r = tbody.insertRow();
-    const c = r.insertCell();
+    const c = tbody.insertRow().insertCell();
     c.colSpan = 3;
     c.textContent = 'Belum ada produk.';
     return;
