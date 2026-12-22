@@ -9,7 +9,7 @@ function pindahMenu(idPanel, tombol) {
   tombol.classList.add('active');
 }
 
-function formatNomorWA(no) {
+function formatWA(no) {
   if (!no) return '';
   let b = no.replace(/[^0-9]/g, '');
   return b.startsWith('0') ? '62' + b.slice(1) : b;
@@ -38,12 +38,10 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
   const btn = document.getElementById('btn-login');
   btn.textContent = 'Memproses...';
   btn.disabled = true;
-
   const { error } = await db.auth.signInWithPassword({
     email: document.getElementById('email').value.trim(),
     password: document.getElementById('password').value
   });
-
   btn.textContent = 'Masuk Dashboard';
   btn.disabled = false;
   if (error) alert('Login gagal: ' + error.message);
@@ -74,7 +72,7 @@ document.querySelectorAll('.form-pengaturan').forEach(form => {
       updates.push({ kunci: el.getAttribute('data-kunci'), nilai: el.value });
     });
     const { error } = await db.from('pengaturan_desa').upsert(updates);
-    alert(error ? 'Gagal: ' + error.message : 'Perubahan berhasil disimpan!');
+    alert(error ? 'Gagal: ' + error.message : 'Perubahan disimpan!');
   });
 });
 
@@ -87,7 +85,7 @@ async function muatLayanan() {
   if (error || !data || data.length === 0) {
     const c = tbody.insertRow().insertCell();
     c.colSpan = 5;
-    c.textContent = error ? 'Error: ' + error.message : 'Belum ada permohonan masuk.';
+    c.textContent = error ? 'Error: ' + error.message : 'Tidak ada permohonan masuk.';
     return;
   }
 
@@ -100,7 +98,7 @@ async function muatLayanan() {
 
     const cAksi = r.insertCell();
     const isAduan = item.jenis_layanan === 'Pengaduan Warga';
-    const wa = formatNomorWA(item.no_wa);
+    const wa = formatWA(item.no_wa);
 
     if (!isAduan) {
       const bPdf = document.createElement('button');
@@ -112,9 +110,9 @@ async function muatLayanan() {
     } else if (wa) {
       const aWa = document.createElement('a');
       aWa.className = 'btn-wa';
-      aWa.href = 'https://' + 'wa.me/' + wa + '?text=' + encodeURIComponent('Halo ' + item.nama_pemohon + ', terima kasih atas laporan Anda.');
       aWa.target = '_blank';
       aWa.textContent = 'Balas WA';
+      aWa.href = 'https://' + 'wa.me/' + wa + '?text=' + encodeURIComponent('Halo ' + item.nama_pemohon + ', laporan Anda telah kami terima.');
       cAksi.appendChild(aWa);
     }
 
@@ -129,7 +127,7 @@ async function muatLayanan() {
 
 async function prosesTerbitkanSurat(item) {
   const noDefault = '470/' + String(item.id).padStart(3, '0') + '/DS/' + new Date().getFullYear();
-  const noSurat = prompt('Konfirmasi Nomor Surat:', noDefault);
+  const noSurat = prompt('Nomor Surat Resmi:', noDefault);
   if (!noSurat) return;
 
   const { error } = await db.from('surat_keterangan').insert([{
@@ -142,15 +140,18 @@ async function prosesTerbitkanSurat(item) {
     status: 'pending'
   }]);
 
-  if (error) { alert('Gagal: ' + error.message); return; }
+  if (error) {
+    alert('Gagal: ' + error.message);
+    return;
+  }
   await db.from('layanan_warga').delete().eq('id', item.id);
-  alert('Surat masuk antrean PDF! Tunggu 1 menit lalu klik Refresh.');
+  alert('Berhasil! Surat diproses jadi PDF. Tunggu ±1 menit lalu klik Refresh Status PDF.');
   muatLayanan();
   muatArsipSurat();
 }
 
 async function hapusPermohonan(id) {
-  if (!confirm('Hapus permohonan ini?')) return;
+  if (!confirm('Hapus data ini?')) return;
   await db.from('layanan_warga').delete().eq('id', id);
   muatLayanan();
 }
@@ -164,7 +165,7 @@ async function muatArsipSurat() {
   if (error || !data || data.length === 0) {
     const c = tbody.insertRow().insertCell();
     c.colSpan = 5;
-    c.textContent = error ? 'Error: ' + error.message : 'Belum ada surat diterbitkan.';
+    c.textContent = error ? 'Error: ' + error.message : 'Belum ada arsip surat.';
     return;
   }
 
@@ -189,14 +190,14 @@ async function muatArsipSurat() {
       aPdf.textContent = 'Unduh PDF';
       cAksi.appendChild(aPdf);
 
-      const wa = formatNomorWA(s.no_wa);
+      const wa = formatWA(s.no_wa);
       if (wa) {
         const msg = 'Halo ' + s.nama_pemohon + ', surat ' + s.jenis_surat + ' (' + s.no_surat + ') sudah selesai. Unduh PDF: ' + s.file_url;
         const aWa = document.createElement('a');
         aWa.className = 'btn-wa';
-        aWa.href = 'https://' + 'wa.me/' + wa + '?text=' + encodeURIComponent(msg);
         aWa.target = '_blank';
         aWa.textContent = 'Kirim WA';
+        aWa.href = 'https://' + 'wa.me/' + wa + '?text=' + encodeURIComponent(msg);
         cAksi.appendChild(aWa);
       }
     } else {
@@ -221,13 +222,17 @@ async function muatDaftarBerita() {
   const tbody = document.getElementById('tabel-berita');
   tbody.innerHTML = '';
   if (!data || data.length === 0) {
-    const c = tbody.insertRow().insertCell(); c.colSpan = 2; c.textContent = 'Belum ada berita.'; return;
+    const c = tbody.insertRow().insertCell();
+    c.colSpan = 2;
+    c.textContent = 'Belum ada berita.';
+    return;
   }
   data.forEach(b => {
     const r = tbody.insertRow();
     r.insertCell().textContent = b.judul;
     const btn = document.createElement('button');
-    btn.className = 'btn-sm btn-red'; btn.textContent = 'Hapus';
+    btn.className = 'btn-sm btn-red';
+    btn.textContent = 'Hapus';
     btn.onclick = () => hapusData('berita', b.id);
     r.insertCell().appendChild(btn);
   });
@@ -251,14 +256,18 @@ async function muatDaftarUMKM() {
   const tbody = document.getElementById('tabel-umkm');
   tbody.innerHTML = '';
   if (!data || data.length === 0) {
-    const c = tbody.insertRow().insertCell(); c.colSpan = 3; c.textContent = 'Belum ada produk.'; return;
+    const c = tbody.insertRow().insertCell();
+    c.colSpan = 3;
+    c.textContent = 'Belum ada produk.';
+    return;
   }
   data.forEach(u => {
     const r = tbody.insertRow();
     r.insertCell().textContent = u.nama_produk;
     r.insertCell().textContent = 'Rp ' + u.harga;
     const btn = document.createElement('button');
-    btn.className = 'btn-sm btn-red'; btn.textContent = 'Hapus';
+    btn.className = 'btn-sm btn-red';
+    btn.textContent = 'Hapus';
     btn.onclick = () => hapusData('umkm', u.id);
     r.insertCell().appendChild(btn);
   });
@@ -266,4 +275,3 @@ async function muatDaftarUMKM() {
 
 async function hapusData(tabel, id) {
   if (!confirm('Hapus data ini?')) return;
-  await db.from(tabel).delete().eq('id', id);
