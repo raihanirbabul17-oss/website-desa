@@ -173,8 +173,76 @@
         </div>
       </div>
 
-      <!-- 5. Edit Beranda & Kontak -->
+            <!-- 5. Edit Beranda & Kontak -->
       <div id="panel-beranda" class="panel-menu hidden">
         <div class="card">
           <h2>Pengaturan Beranda & Kontak Desa</h2>
           <form class="form-pengaturan">
+            <div class="form-group"><label>Nama Pemerintah Desa (Judul Atas)</label><input type="text" data-kunci="nama_desa"></div>
+            <div class="form-group"><label>Judul Utama Beranda (Hero)</label><input type="text" data-kunci="slogan_hero"></div>
+            <div class="form-group"><label>Deskripsi Singkat Beranda</label><textarea rows="3" data-kunci="deskripsi_hero"></textarea></div>
+            <div class="form-group"><label>Alamat Kantor Desa</label><input type="text" data-kunci="alamat_kantor"></div>
+            <div class="form-group"><label>Jam Pelayanan</label><input type="text" data-kunci="jam_layanan"></div>
+            <div class="form-group"><label>Email Resmi Desa</label><input type="email" data-kunci="email_desa"></div>
+            <button type="submit" class="btn-save">Simpan Perubahan Beranda</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 6. Edit Profil & Perangkat Desa -->
+      <div id="panel-profil" class="panel-menu hidden">
+        <div class="card">
+          <h2>Edit Profil, Visi Misi & Perangkat Desa</h2>
+          <form class="form-pengaturan">
+            <div class="form-group"><label>Tentang Desa Kami</label><textarea rows="3" data-kunci="tentang_desa"></textarea></div>
+            <div class="form-group"><label>Visi Desa</label><textarea rows="2" data-kunci="visi_desa"></textarea></div>
+            <div class="form-group"><label>Misi Desa (Pisahkan tiap poin dengan Enter)</label><textarea rows="4" data-kunci="misi_desa"></textarea></div>
+            <div class="grid-2">
+              <div class="form-group"><label>Batas Utara</label><input type="text" data-kunci="batas_utara"></div>
+              <div class="form-group"><label>Batas Selatan</label><input type="text" data-kunci="batas_selatan"></div>
+              <div class="form-group"><label>Batas Timur</label><input type="text" data-kunci="batas_timur"></div>
+              <div class="form-group"><label>Batas Barat</label><input type="text" data-kunci="batas_barat"></div>
+            </div>
+            <h2 style="margin-top:20px;">Nama Perangkat Desa</h2>
+            <div class="grid-2">
+              <div class="form-group"><label>Kepala Desa</label><input type="text" data-kunci="kades"></div>
+              <div class="form-group"><label>Sekretaris Desa</label><input type="text" data-kunci="sekdes"></div>
+              <div class="form-group"><label>Kaur Keuangan</label><input type="text" data-kunci="kaur_keuangan"></div>
+              <div class="form-group"><label>Kaur Umum</label><input type="text" data-kunci="kaur_umum"></div>
+              <div class="form-group"><label>Kasi Pemerintahan</label><input type="text" data-kunci="kasi_pemerintahan"></div>
+              <div class="form-group"><label>Kasi Pelayanan</label><input type="text" data-kunci="kasi_pelayanan"></div>
+            </div>
+            <button type="submit" class="btn-save">Simpan Profil Desa</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 7. Edit Statistik & APBDes -->
+      <div id="panel-apbdes" class="panel-menu hidden">
+        <div class="card">
+          <h2>Edit Data Penduduk & Realisasi APBDes</h2>
+          <form class="form-pengaturan">
+            <div class="grid-2">
+              <div class="form-group"><label>Total Penduduk (Jiwa)</label><input type="text" data-kunci="total_jiwa"></div>
+              <div class="form-group"><label>Total Kepala Keluarga (KK)</label><input type="text" data-kunci="total_kk"></div>
+              <div class="form-group"><label>Penduduk Laki-Laki</label><input type="text" data-kunci="total_laki"></div>
+              <div class="form-group"><label>Penduduk Perempuan</label><input type="text" data-kunci="total_perempuan"></div>
+            </div>
+            <h2 style="margin-top:20px;">Rincian Realisasi APBDes</h2>
+            <div class="grid-2">
+              <div class="form-group"><label>Bidang Pemerintahan</label><input type="text" data-kunci="apb_pemerintahan"></div>
+              <div class="form-group"><label>Bidang Pembangunan</label><input type="text" data-kunci="apb_pembangunan"></div>
+              <div class="form-group"><label>Bidang Pembinaan Kemasyarakatan</label><input type="text" data-kunci="apb_pembinaan"></div>
+              <div class="form-group"><label>Bidang Pemberdayaan Masyarakat</label><input type="text" data-kunci="apb_pemberdayaan"></div>
+            </div>
+            <button type="submit" class="btn-save">Simpan Statistik & APBDes</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/admin.js?v=10"></script>
+</body>
+</html>
+
