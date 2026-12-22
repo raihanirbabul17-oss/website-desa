@@ -16,7 +16,7 @@
     .login-box { max-width: 400px; margin: 90px auto; background: white; padding: 34px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
     .login-box h2 { color: #065f46; margin-bottom: 18px; font-size: 22px; }
 
-    /* Layout Sidebar seperti Referensi */
+    /* Layout Sidebar */
     .admin-layout { display: flex; min-height: 100vh; }
     .sidebar { width: 250px; background: #ffffff; border-right: 1px solid #e2e8f0; padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
     .sidebar-group { font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: 0.8px; padding: 14px 12px 6px; text-transform: uppercase; }
@@ -41,15 +41,18 @@
     input:focus, select:focus, textarea:focus { outline: none; border-color: #065f46; }
     .btn-save { background: #065f46; color: white; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
     .btn-save:hover { background: #047857; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; margin-right: 4px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; margin-right: 4px; margin-bottom: 4px; }
     .btn-blue { background: #2563eb; color: white; }
+    .btn-blue:hover { background: #1d4ed8; }
     .btn-red { background: #dc2626; color: white; }
-    .btn-wa { background: #16a34a; color: white; text-decoration: none; display: inline-block; padding: 6px 10px; font-size: 12px; border-radius: 6px; font-weight: 600; }
+    .btn-red:hover { background: #b91c1c; }
+    .btn-wa { background: #16a34a; color: white; text-decoration: none; display: inline-block; padding: 6px 10px; font-size: 12px; border-radius: 6px; font-weight: 600; margin-right: 4px; margin-bottom: 4px; }
+    .btn-wa:hover { background: #15803d; }
 
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
     th { background: #f8fafc; color: #475569; font-weight: 700; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
     .badge-wait { background: #fef3c7; color: #92400e; }
     .badge-done { background: #d1fae5; color: #065f46; }
 
@@ -84,7 +87,7 @@
         <div style="font-weight:800; font-size:17px; color:#065f46; padding:6px 12px;">ADMIN DESA</div>
         <div class="sidebar-group">FITUR UTAMA</div>
         <button class="nav-item active" onclick="pindahMenu('panel-dashboard', this)">Dashboard</button>
-        <button class="nav-item" onclick="pindahMenu('panel-surat', this)">Layanan Surat</button>
+        <button class="nav-item" onclick="pindahMenu('panel-surat', this); muatArsipSurat();">Layanan Surat</button>
         <button class="nav-item" onclick="pindahMenu('panel-berita', this)">Berita & Blog</button>
         <button class="nav-item" onclick="pindahMenu('panel-umkm', this)">Produk UMKM</button>
 
@@ -113,12 +116,41 @@
       <!-- 2. Layanan Surat -->
       <div id="panel-surat" class="panel-menu hidden">
         <div class="card" style="overflow-x:auto;">
-          <h2>Daftar Permohonan Surat & Pengaduan Warga</h2>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <h2 style="margin:0; border:none; padding:0;">Daftar Permohonan Surat & Pengaduan Warga</h2>
+            <button onclick="muatArsipSurat()" class="btn-sm" style="background:#e2e8f0; color:#334155; padding:8px 14px;">Refresh Data & Status PDF</button>
+          </div>
           <table>
             <thead>
-              <tr><th>Pemohon & NIK</th><th>Layanan</th><th>Keterangan</th><th>Status</th><th>Aksi</th></tr>
+              <tr>
+                <th>Pemohon & NIK</th>
+                <th>Layanan</th>
+                <th>Keterangan</th>
+                <th>No. WA</th>
+                <th>Aksi</th>
+              </tr>
             </thead>
-            <tbody id="tabel-layanan"><tr><td colspan="5">Memuat data...</td></tr></tbody>
+            <tbody id="tabel-layanan">
+              <tr><td colspan="5">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="overflow-x:auto;">
+          <h2>Arsip Surat Keterangan Diterbitkan (PDF Otomatis)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>No. Surat</th>
+                <th>Pemohon & NIK</th>
+                <th>Jenis Surat</th>
+                <th>Status PDF</th>
+                <th>Unduh & Kirim</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-arsip-surat">
+              <tr><td colspan="5">Memuat arsip surat...</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
@@ -156,93 +188,3 @@
           <form id="form-umkm">
             <div class="grid-2">
               <div class="form-group"><label>Nama Produk</label><input type="text" id="nama_produk" required></div>
-              <div class="form-group"><label>Nama Pemilik</label><input type="text" id="pemilik_umkm" required></div>
-              <div class="form-group"><label>Harga (Angka saja)</label><input type="number" id="harga_umkm" required></div>
-              <div class="form-group"><label>No. WhatsApp Penjual</label><input type="text" id="wa_umkm" required placeholder="0812..."></div>
-            </div>
-            <div class="form-group"><label>Link Foto Produk (Opsional)</label><input type="url" id="foto_umkm" placeholder="https://..."></div>
-            <button type="submit" class="btn-save">Simpan Produk UMKM</button>
-          </form>
-        </div>
-        <div class="card" style="overflow-x:auto;">
-          <h2>Daftar Produk UMKM</h2>
-          <table>
-            <thead><tr><th>Produk</th><th>Harga</th><th>Aksi</th></tr></thead>
-            <tbody id="tabel-umkm"><tr><td colspan="3">Memuat...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-
-            <!-- 5. Edit Beranda & Kontak -->
-      <div id="panel-beranda" class="panel-menu hidden">
-        <div class="card">
-          <h2>Pengaturan Beranda & Kontak Desa</h2>
-          <form class="form-pengaturan">
-            <div class="form-group"><label>Nama Pemerintah Desa (Judul Atas)</label><input type="text" data-kunci="nama_desa"></div>
-            <div class="form-group"><label>Judul Utama Beranda (Hero)</label><input type="text" data-kunci="slogan_hero"></div>
-            <div class="form-group"><label>Deskripsi Singkat Beranda</label><textarea rows="3" data-kunci="deskripsi_hero"></textarea></div>
-            <div class="form-group"><label>Alamat Kantor Desa</label><input type="text" data-kunci="alamat_kantor"></div>
-            <div class="form-group"><label>Jam Pelayanan</label><input type="text" data-kunci="jam_layanan"></div>
-            <div class="form-group"><label>Email Resmi Desa</label><input type="email" data-kunci="email_desa"></div>
-            <button type="submit" class="btn-save">Simpan Perubahan Beranda</button>
-          </form>
-        </div>
-      </div>
-
-      <!-- 6. Edit Profil & Perangkat Desa -->
-      <div id="panel-profil" class="panel-menu hidden">
-        <div class="card">
-          <h2>Edit Profil, Visi Misi & Perangkat Desa</h2>
-          <form class="form-pengaturan">
-            <div class="form-group"><label>Tentang Desa Kami</label><textarea rows="3" data-kunci="tentang_desa"></textarea></div>
-            <div class="form-group"><label>Visi Desa</label><textarea rows="2" data-kunci="visi_desa"></textarea></div>
-            <div class="form-group"><label>Misi Desa (Pisahkan tiap poin dengan Enter)</label><textarea rows="4" data-kunci="misi_desa"></textarea></div>
-            <div class="grid-2">
-              <div class="form-group"><label>Batas Utara</label><input type="text" data-kunci="batas_utara"></div>
-              <div class="form-group"><label>Batas Selatan</label><input type="text" data-kunci="batas_selatan"></div>
-              <div class="form-group"><label>Batas Timur</label><input type="text" data-kunci="batas_timur"></div>
-              <div class="form-group"><label>Batas Barat</label><input type="text" data-kunci="batas_barat"></div>
-            </div>
-            <h2 style="margin-top:20px;">Nama Perangkat Desa</h2>
-            <div class="grid-2">
-              <div class="form-group"><label>Kepala Desa</label><input type="text" data-kunci="kades"></div>
-              <div class="form-group"><label>Sekretaris Desa</label><input type="text" data-kunci="sekdes"></div>
-              <div class="form-group"><label>Kaur Keuangan</label><input type="text" data-kunci="kaur_keuangan"></div>
-              <div class="form-group"><label>Kaur Umum</label><input type="text" data-kunci="kaur_umum"></div>
-              <div class="form-group"><label>Kasi Pemerintahan</label><input type="text" data-kunci="kasi_pemerintahan"></div>
-              <div class="form-group"><label>Kasi Pelayanan</label><input type="text" data-kunci="kasi_pelayanan"></div>
-            </div>
-            <button type="submit" class="btn-save">Simpan Profil Desa</button>
-          </form>
-        </div>
-      </div>
-
-      <!-- 7. Edit Statistik & APBDes -->
-      <div id="panel-apbdes" class="panel-menu hidden">
-        <div class="card">
-          <h2>Edit Data Penduduk & Realisasi APBDes</h2>
-          <form class="form-pengaturan">
-            <div class="grid-2">
-              <div class="form-group"><label>Total Penduduk (Jiwa)</label><input type="text" data-kunci="total_jiwa"></div>
-              <div class="form-group"><label>Total Kepala Keluarga (KK)</label><input type="text" data-kunci="total_kk"></div>
-              <div class="form-group"><label>Penduduk Laki-Laki</label><input type="text" data-kunci="total_laki"></div>
-              <div class="form-group"><label>Penduduk Perempuan</label><input type="text" data-kunci="total_perempuan"></div>
-            </div>
-            <h2 style="margin-top:20px;">Rincian Realisasi APBDes</h2>
-            <div class="grid-2">
-              <div class="form-group"><label>Bidang Pemerintahan</label><input type="text" data-kunci="apb_pemerintahan"></div>
-              <div class="form-group"><label>Bidang Pembangunan</label><input type="text" data-kunci="apb_pembangunan"></div>
-              <div class="form-group"><label>Bidang Pembinaan Kemasyarakatan</label><input type="text" data-kunci="apb_pembinaan"></div>
-              <div class="form-group"><label>Bidang Pemberdayaan Masyarakat</label><input type="text" data-kunci="apb_pemberdayaan"></div>
-            </div>
-            <button type="submit" class="btn-save">Simpan Statistik & APBDes</button>
-          </form>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <script src="js/admin.js?v=10"></script>
-</body>
-</html>
-
