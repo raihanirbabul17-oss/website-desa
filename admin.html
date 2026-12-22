@@ -16,7 +16,8 @@
     .container { max-width: 1100px; margin: 32px auto; padding: 0 20px; }
     .login-box { max-width: 400px; margin: 80px auto; background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
     .card { background: white; padding: 24px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    h2 { color: #064e3b; margin-bottom: 16px; font-size: 20px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    h2 { color: #064e3b; margin-bottom: 16px; font-size: 19px; }
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
@@ -24,7 +25,7 @@
     .btn-green:hover { background-color: #065f46; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; margin-right: 4px; }
     .btn-blue { background: #2563eb; color: white; }
-    .btn-amber { background: #f59e0b; color: white; }
+    .btn-red { background: #dc2626; color: white; }
     .btn-wa { background: #16a34a; color: white; text-decoration: none; display: inline-block; padding: 6px 10px; font-size: 12px; border-radius: 6px; font-weight: 600; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
@@ -37,7 +38,7 @@
 </head>
 <body>
 
-  <!-- Halaman Login Admin -->
+  <!-- Login Admin -->
   <div id="login-section" class="login-box">
     <h2>Login Admin Desa</h2>
     <form id="form-login">
@@ -53,7 +54,7 @@
     </form>
   </div>
 
-  <!-- Halaman Dashboard Utama -->
+  <!-- Dashboard Utama -->
   <div id="dashboard-section" class="hidden">
     <nav>
       <div class="brand">ADMIN PANEL DESA</div>
@@ -64,7 +65,7 @@
     </nav>
 
     <div class="container">
-      <!-- Bagian 1: Daftar Permohonan Surat & Pengaduan -->
+      <!-- 1. Daftar Permohonan Surat & Pengaduan -->
       <div class="card">
         <h2>Daftar Permohonan Surat & Pengaduan Warga</h2>
         <div style="overflow-x:auto;">
@@ -85,28 +86,75 @@
         </div>
       </div>
 
-      <!-- Bagian 2: Tambah Berita Desa -->
-      <div class="card">
-        <h2>Terbitkan Berita / Pengumuman Baru</h2>
-        <form id="form-berita">
-          <div class="form-group">
-            <label>Judul Berita</label>
-            <input type="text" id="judul_berita" required>
-          </div>
-          <div class="form-group">
-            <label>Kategori</label>
-            <select id="kategori_berita">
-              <option value="Berita Desa">Berita Desa</option>
-              <option value="Pengumuman">Pengumuman</option>
-              <option value="Kegiatan">Kegiatan</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Isi Berita</label>
-            <textarea id="isi_berita" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="btn-green">Publikasikan Berita</button>
-        </form>
+      <!-- 2. Form Tambah Berita & Form Tambah UMKM -->
+      <div class="two-col">
+        <div class="card">
+          <h2>Terbitkan Berita Baru</h2>
+          <form id="form-berita">
+            <div class="form-group">
+              <label>Judul Berita</label>
+              <input type="text" id="judul_berita" required>
+            </div>
+            <div class="form-group">
+              <label>Kategori</label>
+              <select id="kategori_berita">
+                <option value="Berita Desa">Berita Desa</option>
+                <option value="Pengumuman">Pengumuman</option>
+                <option value="Kegiatan">Kegiatan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Isi Berita</label>
+              <textarea id="isi_berita" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-green">Publikasikan Berita</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Tambah Produk UMKM Warga</h2>
+          <form id="form-umkm">
+            <div class="form-group">
+              <label>Nama Produk</label>
+              <input type="text" id="nama_produk" required placeholder="Contoh: Keripik Singkong Balado">
+            </div>
+            <div class="form-group">
+              <label>Nama Pemilik / Usaha</label>
+              <input type="text" id="pemilik_umkm" required placeholder="Contoh: Ibu Siti">
+            </div>
+            <div class="form-group">
+              <label>Harga (Rupiah, angka saja)</label>
+              <input type="number" id="harga_umkm" required placeholder="15000">
+            </div>
+            <div class="form-group">
+              <label>Nomor WhatsApp Penjual</label>
+              <input type="text" id="wa_umkm" required placeholder="0812xxxxxxxx">
+            </div>
+            <div class="form-group">
+              <label>Link Foto Produk (Opsional)</label>
+              <input type="url" id="foto_umkm" placeholder="https://...">
+            </div>
+            <button type="submit" class="btn-green">Simpan Produk UMKM</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 3. Kelola Berita & Produk UMKM Terpasang -->
+      <div class="two-col">
+        <div class="card" style="overflow-x:auto;">
+          <h2>Daftar Berita Terbit</h2>
+          <table>
+            <thead><tr><th>Judul</th><th>Aksi</th></tr></thead>
+            <tbody id="tabel-berita"><tr><td colspan="2">Memuat...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <h2>Daftar Produk UMKM</h2>
+          <table>
+            <thead><tr><th>Produk</th><th>Harga</th><th>Aksi</th></tr></thead>
+            <tbody id="tabel-umkm"><tr><td colspan="3">Memuat...</td></tr></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -119,48 +167,44 @@
     const loginSection = document.getElementById('login-section');
     const dashboardSection = document.getElementById('dashboard-section');
 
-    // Cek sesi login saat halaman dibuka
     async function cekSesi() {
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (session) {
         loginSection.classList.add('hidden');
         dashboardSection.classList.remove('hidden');
         muatLayanan();
+        muatDaftarBerita();
+        muatDaftarUMKM();
       } else {
         loginSection.classList.remove('hidden');
         dashboardSection.classList.add('hidden');
       }
     }
 
-    // Proses Login
     document.getElementById('form-login').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('email').value;
-      const password = document.getElementById('password').value;
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) {
-        alert('Login gagal: ' + error.message);
-      } else {
-        cekSesi();
-      }
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+      });
+      if (error) alert('Login gagal: ' + error.message);
+      else cekSesi();
     });
 
-    // Proses Logout
     document.getElementById('btn-logout').addEventListener('click', async () => {
       await supabaseClient.auth.signOut();
       cekSesi();
     });
 
-    // Muat daftar surat & pengaduan warga
     async function muatLayanan() {
-      const { data, error } = await supabaseClient.from('layanan_warga').select('*').order('created_at', { ascending: false });
+      const { data } = await supabaseClient.from('layanan_warga').select('*').order('id', { ascending: false });
       const tbody = document.getElementById('tabel-layanan');
-      if (error || !data || data.length === 0) {
+      if (!data || data.length === 0) {
         tbody.innerHTML = '<tr><td colspan="5">Belum ada permohonan masuk.</td></tr>';
         return;
       }
       tbody.innerHTML = data.map(item => {
-        const waNum = item.no_wa.replace(/^0/, '62').replace(/[^0-9]/g, '');
+        const waNum = (item.no_wa || '').replace(/^0/, '62').replace(/[^0-9]/g, '');
         const badgeClass = item.status === 'Selesai' ? 'badge-done' : 'badge-wait';
         return `
           <tr>
@@ -169,39 +213,4 @@
             <td>${item.keterangan || '-'}</td>
             <td><span class="badge ${badgeClass}">${item.status}</span></td>
             <td>
-              <button class="btn-sm btn-blue" onclick="ubahStatus(${item.id}, 'Selesai')">Tandai Selesai</button>
-              <a class="btn-wa" href="https://wa.me{waNum}?text=Halo%20${encodeURIComponent(item.nama_pemohon)},%20permohonan%20${encodeURIComponent(item.jenis_layanan)}%20Anda%20telah%20diproses%20oleh%20Pemerintah%20Desa." target="_blank">Hubungi WA</a>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // Ubah status pengajuan surat
-    async function ubahStatus(id, statusBaru) {
-      const { error } = await supabaseClient.from('layanan_warga').update({ status: statusBaru }).eq('id', id);
-      if (error) alert('Gagal mengubah status: ' + error.message);
-      else muatLayanan();
-    }
-
-    // Tambah berita baru
-    document.getElementById('form-berita').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const payload = {
-        judul: document.getElementById('judul_berita').value,
-        kategori: document.getElementById('kategori_berita').value,
-        isi: document.getElementById('isi_berita').value
-      };
-      const { error } = await supabaseClient.from('berita').insert([payload]);
-      if (error) {
-        alert('Gagal menerbitkan berita: ' + error.message);
-      } else {
-        alert('Berita berhasil diterbitkan!');
-        e.target.reset();
-      }
-    });
-
-    cekSesi();
-  </script>
-</body>
-</html>
+              <button class="btn-sm btn-blue" onclick="ubahStatus(${item.id}, 'Selesai')">Selesai</button>
