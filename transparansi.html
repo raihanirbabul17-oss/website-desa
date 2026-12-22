@@ -4,35 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Statistik & Transparansi APBDes - Pemerintah Desa</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
-    nav { background-color: #065f46; color: white; padding: 16px 24px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { font-weight: 800; font-size: 18px; color: #ffffff; text-decoration: none; }
-    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
-    .nav-links a { color: #ffffff; text-decoration: none; font-weight: 600; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: #fcd34d; }
-    .nav-links a.btn-nav { background-color: #fbbf24; color: #064e3b; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
-    .page-header { background: linear-gradient(135deg, #064e3b, #047857); color: white; padding: 48px 24px; }
-    .page-header-inner { max-width: 1100px; margin: 0 auto; }
-    .page-header h1 { font-size: 30px; font-weight: 800; }
-    .page-header p { color: #d1fae5; margin-top: 6px; font-size: 15px; }
-    .section { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
-    .section-title { font-size: 22px; font-weight: 800; color: #065f46; margin-bottom: 16px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 36px; }
-    .stat-card { background: white; border: 1px solid #a7f3d0; border-radius: 14px; padding: 22px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .stat-num { font-size: 30px; font-weight: 800; color: #065f46; }
-    .stat-label { font-size: 13px; font-weight: 600; color: #047857; margin-top: 4px; }
-    .card { background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 26px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .apb-item { margin-bottom: 18px; }
-    .apb-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; gap: 12px; }
-    .bar-bg { background: #e2e8f0; height: 12px; border-radius: 999px; overflow: hidden; }
-    .bar-fill { background: #047857; height: 100%; border-radius: 999px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
-    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
-    th { background: #ecfdf5; color: #065f46; font-weight: 700; }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -60,25 +32,13 @@
   <section class="section">
     <h2 class="section-title">Data Demografi Penduduk</h2>
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-num">3.450</div>
-        <div class="stat-label">Total Penduduk (Jiwa)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">1.020</div>
-        <div class="stat-label">Kepala Keluarga (KK)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">1.740</div>
-        <div class="stat-label">Penduduk Laki-Laki</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">1.710</div>
-        <div class="stat-label">Penduduk Perempuan</div>
-      </div>
+      <div class="stat-card"><div class="stat-num">3.450</div><div class="stat-label">Total Penduduk (Jiwa)</div></div>
+      <div class="stat-card"><div class="stat-num">1.020</div><div class="stat-label">Kepala Keluarga (KK)</div></div>
+      <div class="stat-card"><div class="stat-num">1.740</div><div class="stat-label">Penduduk Laki-Laki</div></div>
+      <div class="stat-card"><div class="stat-num">1.710</div><div class="stat-label">Penduduk Perempuan</div></div>
     </div>
 
-    <div class="card">
+    <div class="card" style="margin-bottom:24px;">
       <h2 class="section-title">Realisasi Belanja Desa per Bidang (APBDes 2026)</h2>
       <div class="apb-item">
         <div class="apb-head"><span>1. Bidang Penyelenggaraan Pemerintahan Desa</span><span>Rp 450.000.000 (85%)</span></div>
@@ -102,41 +62,19 @@
       <h2 class="section-title">Rincian Pendapatan Desa</h2>
       <table>
         <thead>
-          <tr>
-            <th>Sumber Pendapatan</th>
-            <th>Anggaran</th>
-            <th>Realisasi</th>
-          </tr>
+          <tr><th>Sumber Pendapatan</th><th>Anggaran</th><th>Realisasi</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Dana Desa (DD)</td>
-            <td>Rp 850.000.000</td>
-            <td>Rp 850.000.000</td>
-          </tr>
-          <tr>
-            <td>Alokasi Dana Desa (ADD)</td>
-            <td>Rp 420.000.000</td>
-            <td>Rp 420.000.000</td>
-          </tr>
-          <tr>
-            <td>Bagi Hasil Pajak & Retribusi</td>
-            <td>Rp 65.000.000</td>
-            <td>Rp 65.000.000</td>
-          </tr>
-          <tr>
-            <td>Pendapatan Asli Desa (PADes)</td>
-            <td>Rp 45.000.000</td>
-            <td>Rp 45.000.000</td>
-          </tr>
+          <tr><td>Dana Desa (DD)</td><td>Rp 850.000.000</td><td>Rp 850.000.000</td></tr>
+          <tr><td>Alokasi Dana Desa (ADD)</td><td>Rp 420.000.000</td><td>Rp 420.000.000</td></tr>
+          <tr><td>Bagi Hasil Pajak & Retribusi</td><td>Rp 65.000.000</td><td>Rp 65.000.000</td></tr>
+          <tr><td>Pendapatan Asli Desa (PADes)</td><td>Rp 45.000.000</td><td>Rp 45.000.000</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- Footer Terpisah -->
   <div id="footer-desa"></div>
   <script src="js/footer.js"></script>
-
 </body>
 </html>
