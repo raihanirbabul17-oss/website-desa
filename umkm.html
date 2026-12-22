@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lapak UMKM Warga - Pemerintah Desa</title>
+  <script>
+    document.write('<scr' + 'ipt src="https://cdn.' + 'jsdelivr.net/npm/@supabase/' + 'supabase-js@2"></scr' + 'ipt>');
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
+    nav { background-color: #065f46; color: white; padding: 16px 24px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 18px; color: #ffffff; text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { color: #ffffff; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #fcd34d; }
+    .nav-links a.btn-nav { background-color: #fbbf24; color: #064e3b; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
+    .page-header { background: linear-gradient(135deg, #064e3b, #047857); color: white; padding: 48px 24px; }
+    .page-header-inner { max-width: 1100px; margin: 0 auto; }
+    .page-header h1 { font-size: 30px; font-weight: 800; }
+    .page-header p { color: #d1fae5; margin-top: 6px; font-size: 15px; }
+    .section { max-width: 1100px; margin: 0 auto; padding: 48px 24px; min-height: 55vh; }
+    .grid-umkm { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: white; border-radius: 14px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+    .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; background: #e2e8f0; }
+    .card h3 { font-size: 18px; color: #0f172a; }
+    .price { font-size: 17px; font-weight: 800; color: #047857; margin-top: 6px; }
+    .seller { font-size: 13px; color: #64748b; margin-top: 4px; }
+    .btn-wa { display: block; text-align: center; margin-top: 16px; background-color: #16a34a; color: white; font-weight: 700; padding: 10px; border-radius: 9px; text-decoration: none; font-size: 14px; }
+    .btn-wa:hover { background-color: #15803d; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">PEMERINTAH DESA</a>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="transparansi.html">APBDes</a>
+        <a href="umkm.html" class="active">UMKM</a>
+        <a href="berita.html">Berita</a>
+        <a href="layanan.html" class="btn-nav">Layanan Surat</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Lapak UMKM Warga Desa</h1>
+      <p>Dukung ekonomi lokal dengan membeli produk unggulan langsung dari pelaku usaha warga desa.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div id="list-umkm" class="grid-umkm">
+      <p style="color:#64748b; font-size:14px;">Memuat katalog produk UMKM...</p>
+    </div>
+  </section>
+
+  <!-- Footer Terpisah -->
+  <div id="footer-desa"></div>
+  <script src="js/footer.js"></script>
+
+  <script>
+    const SUPABASE_URL = 'https://' + 'hxhydkaqiyrikzxrgrqp.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4aHlka2FxaXlyaWt6eHJncnFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQ0NjgsImV4cCI6MjExMzM3MDQ2OH0._hEEVko4x1SeK1ihjd0jdjuaLEbTTtuwa6lirmR717Q'.trim();
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function muatUMKM() {
+      const wadah = document.getElementById('list-umkm');
+      const { data, error } = await supabaseClient.from('umkm').select('*').order('id', { ascending: false });
+
+      if (error || !data || data.length === 0) {
+        wadah.innerHTML = '<p style="color:#64748b; font-size:14px;">Belum ada produk UMKM yang ditambahkan.</p>';
+        return;
+      }
+
+      wadah.innerHTML = data.map(item => {
+        const waNum = (item.no_wa || '').replace(/^0/, '62').replace(/[^0-9]/g, '');
+        const hargaRp = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(item.harga || 0);
+        const fotoTag = item.foto_url ? `<img src="${item.foto_url}" alt="${item.nama_produk}">` : '';
+        return `
+          <div class="card">
+            <div>
+              ${fotoTag}
+              <h3>${item.nama_produk}</h3>
+              <div class="price">${hargaRp}</div>
+              <div class="seller">Penjual: ${item.pemilik}</div>
+            </div>
+            <a class="btn-wa" href="https://wa.me{waNum}?text=Halo%20${encodeURIComponent(item.pemilik)},%20saya%20tertarik%20memesan%20produk%20${encodeURIComponent(item.nama_produk)}%20dari%20Website%20Desa." target="_blank">Pesan via WhatsApp</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    muatUMKM();
+  </script>
+</body>
+</html>
