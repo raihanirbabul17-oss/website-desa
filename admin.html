@@ -10,13 +10,18 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
-    nav { background-color: #064e3b; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    nav { background-color: #064e3b; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .brand { font-weight: 800; font-size: 18px; }
     .btn-logout { background: #ef4444; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
-    .container { max-width: 1100px; margin: 32px auto; padding: 0 20px; }
+    .container { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
     .login-box { max-width: 400px; margin: 80px auto; background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    
+    /* Menu Tab Dashboard */
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { background: white; color: #064e3b; border: 1px solid #cbd5e1; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: #065f46; color: #fcd34d; border-color: #065f46; }
+
     .card { background: white; padding: 24px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
     h2 { color: #064e3b; margin-bottom: 16px; font-size: 19px; }
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
@@ -65,29 +70,38 @@
     </nav>
 
     <div class="container">
-      <!-- 1. Daftar Permohonan Surat & Pengaduan -->
-      <div class="card">
-        <h2>Daftar Permohonan Surat & Pengaduan Warga</h2>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Pemohon & NIK</th>
-                <th>Layanan</th>
-                <th>Keterangan</th>
-                <th>Status</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tabel-layanan">
-              <tr><td colspan="5">Memuat data...</td></tr>
-            </tbody>
-          </table>
+      <!-- Tombol Navigasi Tab -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="bukaTab('tab-surat', this)">1. Layanan Surat & Pengaduan</button>
+        <button class="tab-btn" onclick="bukaTab('tab-berita', this)">2. Kelola Berita Desa</button>
+        <button class="tab-btn" onclick="bukaTab('tab-umkm', this)">3. Kelola Lapak UMKM</button>
+      </div>
+
+      <!-- TAB 1: Surat & Pengaduan -->
+      <div id="tab-surat" class="tab-panel">
+        <div class="card">
+          <h2>Daftar Permohonan Surat & Pengaduan Warga</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pemohon & NIK</th>
+                  <th>Layanan</th>
+                  <th>Keterangan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-layanan">
+                <tr><td colspan="5">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- 2. Form Tambah Berita & Form Tambah UMKM -->
-      <div class="two-col">
+      <!-- TAB 2: Kelola Berita -->
+      <div id="tab-berita" class="tab-panel hidden">
         <div class="card">
           <h2>Terbitkan Berita Baru</h2>
           <form id="form-berita">
@@ -111,6 +125,17 @@
           </form>
         </div>
 
+        <div class="card" style="overflow-x:auto;">
+          <h2>Daftar Berita Terbit</h2>
+          <table>
+            <thead><tr><th>Judul Berita</th><th>Aksi</th></tr></thead>
+            <tbody id="tabel-berita"><tr><td colspan="2">Memuat...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: Kelola UMKM -->
+      <div id="tab-umkm" class="tab-panel hidden">
         <div class="card">
           <h2>Tambah Produk UMKM Warga</h2>
           <form id="form-umkm">
@@ -137,19 +162,9 @@
             <button type="submit" class="btn-green">Simpan Produk UMKM</button>
           </form>
         </div>
-      </div>
 
-      <!-- 3. Kelola Berita & Produk UMKM Terpasang -->
-      <div class="two-col">
         <div class="card" style="overflow-x:auto;">
-          <h2>Daftar Berita Terbit</h2>
-          <table>
-            <thead><tr><th>Judul</th><th>Aksi</th></tr></thead>
-            <tbody id="tabel-berita"><tr><td colspan="2">Memuat...</td></tr></tbody>
-          </table>
-        </div>
-        <div class="card" style="overflow-x:auto;">
-          <h2>Daftar Produk UMKM</h2>
+          <h2>Daftar Produk UMKM Terpasang</h2>
           <table>
             <thead><tr><th>Produk</th><th>Harga</th><th>Aksi</th></tr></thead>
             <tbody id="tabel-umkm"><tr><td colspan="3">Memuat...</td></tr></tbody>
@@ -166,6 +181,13 @@
 
     const loginSection = document.getElementById('login-section');
     const dashboardSection = document.getElementById('dashboard-section');
+
+    function bukaTab(idTab, tombol) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(idTab).classList.remove('hidden');
+      tombol.classList.add('active');
+    }
 
     async function cekSesi() {
       const { data: { session } } = await supabaseClient.auth.getSession();
@@ -196,21 +218,3 @@
       cekSesi();
     });
 
-    async function muatLayanan() {
-      const { data } = await supabaseClient.from('layanan_warga').select('*').order('id', { ascending: false });
-      const tbody = document.getElementById('tabel-layanan');
-      if (!data || data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5">Belum ada permohonan masuk.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = data.map(item => {
-        const waNum = (item.no_wa || '').replace(/^0/, '62').replace(/[^0-9]/g, '');
-        const badgeClass = item.status === 'Selesai' ? 'badge-done' : 'badge-wait';
-        return `
-          <tr>
-            <td><strong>${item.nama_pemohon}</strong><br><small>NIK: ${item.nik}</small></td>
-            <td>${item.jenis_layanan}</td>
-            <td>${item.keterangan || '-'}</td>
-            <td><span class="badge ${badgeClass}">${item.status}</span></td>
-            <td>
-              <button class="btn-sm btn-blue" onclick="ubahStatus(${item.id}, 'Selesai')">Selesai</button>
