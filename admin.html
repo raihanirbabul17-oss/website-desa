@@ -163,62 +163,6 @@
     </div>
   </div>
 
-  <script src="js/supabase.js?v=6"></script>
-  <script>
-    const loginSection = document.getElementById('login-section');
-    const dashboardSection = document.getElementById('dashboard-section');
-
-    function bukaTab(idTab, tombol) {
-      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById(idTab).classList.remove('hidden');
-      tombol.classList.add('active');
-    }
-
-    async function cekSesi() {
-      if (typeof supabaseClient === 'undefined') {
-        alert('Koneksi Supabase belum termuat. Periksa file js/supabase.js Anda.');
-        return;
-      }
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session) {
-        loginSection.classList.add('hidden');
-        dashboardSection.classList.remove('hidden');
-        muatLayanan();
-        muatDaftarBerita();
-        muatDaftarUMKM();
-      } else {
-        loginSection.classList.remove('hidden');
-        dashboardSection.classList.add('hidden');
-      }
-    }
-
-    document.getElementById('form-login').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('btn-login');
-      btn.textContent = 'Memproses...';
-      btn.disabled = true;
-
-      const { error } = await supabaseClient.auth.signInWithPassword({
-        email: document.getElementById('email').value.trim(),
-        password: document.getElementById('password').value
-      });
-
-      btn.textContent = 'Masuk Dashboard';
-      btn.disabled = false;
-
-      if (error) {
-        alert('Login gagal: ' + error.message);
-      } else {
-        cekSesi();
-      }
-    });
-
-    document.getElementById('btn-logout').addEventListener('click', async () => {
-      await supabaseClient.auth.signOut();
-      cekSesi();
-    });
-
-    async function muatLayanan() {
-      const { data } = await supabaseClient.from('layanan_warga').select('*').order('id', { ascending: false });
-      const tbody = document.getElementById('tabel-layanan');
+  <script src="js/admin.js?v=7"></script>
+</body>
+</html>
