@@ -101,14 +101,13 @@
     </div>
   </section>
 
-  <script src="js/supabase.js"></script>
   <script>
+    const SUPABASE_URL = 'https://' + 'hxhydkaqiyrikzxrgrqp.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4aHlka2FxaXlyaWt6eHJncnFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQ0NjgsImV4cCI6MjExMzM3MDQ2OH0._hEEVko4x1SeK1ihjd0jdjuaLEbTTtuwa6lirmR717Q'.trim();
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     async function muatBerita() {
       const wadah = document.getElementById('list-berita');
-      if (typeof supabaseClient === 'undefined') {
-        wadah.innerHTML = '<p style="color:#dc2626; font-size:14px;">Koneksi database belum terhubung. Cek file js/supabase.js Anda.</p>';
-        return;
-      }
       const { data, error } = await supabaseClient.from('berita').select('*').order('created_at', { ascending: false }).limit(6);
       if (error || !data || data.length === 0) {
         wadah.innerHTML = '<p style="color:#64748b; font-size:14px;">Belum ada berita yang dipublikasikan.</p>';
