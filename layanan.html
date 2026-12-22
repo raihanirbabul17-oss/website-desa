@@ -33,6 +33,7 @@
   </div>
 
   <section class="section">
+    <!-- FORMULIR PERMOHONAN -->
     <div class="form-box">
       <h2 class="section-title" style="margin-bottom:4px;">Formulir Permohonan Warga</h2>
       <p style="font-size:14px; color:#64748b;">Pastikan NIK dan nomor WhatsApp aktif agar petugas desa dapat menghubungi Anda.</p>
@@ -66,17 +67,31 @@
         <button type="submit" id="btn-submit">Kirim Permohonan</button>
       </form>
     </div>
-  </section>
-<div id="footer-desa"></div>
-<script src="js/footer.js"></script>
-<script src="js/sinkron.js"></script>
 
+    <!-- CEK STATUS & UNDUH PDF SURAT -->
+    <div class="form-box" style="margin-top: 32px;">
+      <h2 class="section-title" style="margin-bottom:4px;">Cek Status & Unduh Surat (PDF)</h2>
+      <p style="font-size:14px; color:#64748b; margin-bottom:16px;">Masukkan NIK Anda untuk memeriksa status surat keterangan yang sudah diterbitkan dan mengunduh file PDF-nya.</p>
+      
+      <form id="form-cek-surat" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="nik-cek" required maxlength="16" placeholder="Masukkan 16 digit NIK Anda..." style="flex:1; min-width:200px; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px;">
+        <button type="submit" id="btn-cek" style="width:auto; padding:10px 20px;">Cek Surat</button>
+      </form>
+
+      <div id="hasil-cek-surat" style="margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <div id="footer-desa"></div>
+  <script src="js/footer.js"></script>
+  <script src="js/sinkron.js"></script>
 
   <script>
     const SUPABASE_URL = 'https://' + 'hxhydkaqiyrikzxrgrqp.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4aHlka2FxaXlyaWt6eHJncnFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQ0NjgsImV4cCI6MjExMzM3MDQ2OH0._hEEVko4x1SeK1ihjd0jdjuaLEbTTtuwa6lirmR717Q'.trim();
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    // 1. Kirim Permohonan Warga ke tabel layanan_warga
     document.getElementById('form-layanan').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btn-submit');
@@ -102,6 +117,55 @@
         alert('Permohonan berhasil dikirim! Perangkat desa akan segera memprosesnya.');
         e.target.reset();
       }
+    });
+
+    // 2. Cek Status & Unduh PDF dari tabel surat_keterangan berdasarkan NIK
+    document.getElementById('form-cek-surat').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nikCari = document.getElementById('nik-cek').value.trim();
+      const btnCek = document.getElementById('btn-cek');
+      const wadahHasil = document.getElementById('hasil-cek-surat');
+
+      btnCek.disabled = true;
+      btnCek.textContent = 'Mencari...';
+      wadahHasil.innerHTML = '<p style="font-size:14px; color:#64748b;">Sedang memeriksa data surat...</p>';
+
+      const { data, error } = await supabaseClient
+        .from('surat_keterangan')
+        .select('*')
+        .eq('nik', nikCari)
+        .order('id', { ascending: false });
+
+      btnCek.disabled = false;
+      btnCek.textContent = 'Cek Surat';
+
+      if (error) {
+        wadahHasil.innerHTML = `<p style="font-size:14px; color:#dc2626;">Gagal memuat data: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        wadahHasil.innerHTML = '<p style="font-size:14px; color:#64748b; padding:12px; background:#f8fafc; border-radius:8px;">Belum ada surat keterangan yang diterbitkan untuk NIK tersebut.</p>';
+        return;
+      }
+
+      wadahHasil.innerHTML = data.map(item => {
+        const siapUnduh = item.status === 'selesai' && item.file_url;
+        const tombolAksi = siapUnduh
+          ? `<a href="${item.file_url}" target="_blank" style="display:inline-block; background:#059669; color:#ffffff; padding:8px 16px; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">Unduh PDF</a>`
+          : `<span style="display:inline-block; background:#fef3c7; color:#b45309; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600;">Sedang Diproses</span>`;
+
+        return `
+          <div style="border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; background:#ffffff;">
+            <div>
+              <div style="font-weight:700; color:#0f172a; font-size:15px;">${item.jenis_surat || 'Surat Keterangan'}</div>
+              <div style="font-size:13px; color:#475569; margin-top:2px;">Pemohon: <strong>${item.nama_pemohon}</strong> • No. Surat: ${item.no_surat || '-'}</div>
+              <div style="font-size:12px; color:#64748b; margin-top:2px;">Keperluan: ${item.keperluan || '-'} • Tanggal: ${item.tanggal_terbit || '-'}</div>
+            </div>
+            <div>${tombolAksi}</div>
+          </div>
+        `;
+      }).join('');
     });
   </script>
 </body>
