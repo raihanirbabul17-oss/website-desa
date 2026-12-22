@@ -7,94 +7,64 @@
   <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f4f6f9; color: #1e293b; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; color: #1e293b; }
     .hidden { display: none !important; }
-
-    /* Login Box */
-    .login-box { max-width: 400px; margin: 90px auto; background: white; padding: 34px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .login-box { max-width: 400px; margin: 90px auto; background: #fff; padding: 34px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
     .login-box h2 { color: #065f46; margin-bottom: 18px; font-size: 22px; }
-
-    /* Layout Sidebar */
     .admin-layout { display: flex; min-height: 100vh; }
-    .sidebar { width: 250px; background: #ffffff; border-right: 1px solid #e2e8f0; padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
+    .sidebar { width: 250px; background: #fff; border-right: 1px solid #e2e8f0; padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
     .sidebar-group { font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: 0.8px; padding: 14px 12px 6px; text-transform: uppercase; }
-    .nav-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: none; padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; margin-bottom: 4px; transition: 0.15s; text-decoration: none; }
+    .nav-item { display: flex; align-items: center; width: 100%; text-align: left; background: none; border: none; padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; margin-bottom: 4px; text-decoration: none; }
     .nav-item:hover { background: #f1f5f9; color: #065f46; }
-    .nav-item.active { background: #065f46; color: #ffffff; }
+    .nav-item.active { background: #065f46; color: #fff; }
     .btn-logout { width: 100%; background: #fee2e2; color: #dc2626; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; margin-top: 12px; }
-    .btn-logout:hover { background: #fecaca; }
-
-    /* Area Konten Utama */
     .main-content { flex: 1; padding: 28px 32px; overflow-y: auto; }
-    .welcome-card { background: white; border-radius: 14px; padding: 26px 30px; border: 1px solid #e2e8f0; margin-bottom: 24px; }
-    .welcome-card h1 { font-size: 26px; color: #0f172a; margin-bottom: 8px; }
-    .welcome-card p { font-size: 14px; color: #64748b; line-height: 1.7; }
-
-    .card { background: white; border-radius: 14px; padding: 24px; border: 1px solid #e2e8f0; margin-bottom: 24px; }
+    .welcome-card, .card { background: #fff; border-radius: 14px; padding: 24px; border: 1px solid #e2e8f0; margin-bottom: 24px; }
+    .welcome-card h1 { font-size: 24px; color: #0f172a; margin-bottom: 8px; }
     .card h2 { font-size: 18px; color: #065f46; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .form-group { margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: #065f46; }
-    .btn-save { background: #065f46; color: white; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn-save:hover { background: #047857; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; margin-right: 4px; margin-bottom: 4px; text-decoration: none; display: inline-block; }
-    .btn-blue { background: #2563eb; color: white; }
-    .btn-blue:hover { background: #1d4ed8; }
-    .btn-red { background: #dc2626; color: white; }
-    .btn-red:hover { background: #b91c1c; }
-    .btn-wa { background: #16a34a; color: white; }
-    .btn-wa:hover { background: #15803d; }
-
+    .btn-save { background: #065f46; color: #fff; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; margin: 2px; text-decoration: none; display: inline-block; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; padding: 6px 10px; font-size: 12px; border-radius: 6px; font-weight: 600; text-decoration: none; display: inline-block; margin: 2px; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
-    th { background: #f8fafc; color: #475569; font-weight: 700; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
+    th, td { text-align: left; padding: 11px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: #475569; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .badge-wait { background: #fef3c7; color: #92400e; }
     .badge-done { background: #d1fae5; color: #065f46; }
-
-    @media (max-width: 768px) {
-      .admin-layout { flex-direction: column; }
-      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e2e8f0; }
-    }
+    @media (max-width: 768px) { .admin-layout { flex-direction: column; } .sidebar { width: 100%; } }
   </style>
 </head>
 <body>
 
-  <!-- Halaman Login -->
   <div id="login-section" class="login-box">
     <h2>Login Admin Desa</h2>
     <form id="form-login">
-      <div class="form-group">
-        <label>Email Admin</label>
-        <input type="email" id="email" required placeholder="admin@desa.id">
-      </div>
-      <div class="form-group">
-        <label>Kata Sandi</label>
-        <input type="password" id="password" required>
-      </div>
+      <div class="form-group"><label>Email Admin</label><input type="email" id="email" required placeholder="admin@desa.id"></div>
+      <div class="form-group"><label>Kata Sandi</label><input type="password" id="password" required></div>
       <button type="submit" id="btn-login" class="btn-save" style="width:100%;">Masuk Dashboard</button>
     </form>
   </div>
 
-  <!-- Dashboard Sidebar -->
   <div id="dashboard-section" class="admin-layout hidden">
     <aside class="sidebar">
       <div>
         <div style="font-weight:800; font-size:17px; color:#065f46; padding:6px 12px;">ADMIN DESA</div>
         <div class="sidebar-group">FITUR UTAMA</div>
         <button type="button" class="nav-item active" onclick="pindahMenu('panel-dashboard', this)">Dashboard</button>
-        <button type="button" class="nav-item" onclick="pindahMenu('panel-surat', this); muatArsipSurat();">Layanan Surat</button>
+        <button type="button" class="nav-item" onclick="pindahMenu('panel-surat', this)">Layanan Surat</button>
         <button type="button" class="nav-item" onclick="pindahMenu('panel-berita', this)">Berita &amp; Blog</button>
         <button type="button" class="nav-item" onclick="pindahMenu('panel-umkm', this)">Produk UMKM</button>
-
         <div class="sidebar-group">EDIT HALAMAN WEB</div>
         <button type="button" class="nav-item" onclick="pindahMenu('panel-beranda', this)">Beranda &amp; Kontak</button>
         <button type="button" class="nav-item" onclick="pindahMenu('panel-profil', this)">Profil &amp; Perangkat</button>
         <button type="button" class="nav-item" onclick="pindahMenu('panel-apbdes', this)">Statistik &amp; APBDes</button>
       </div>
-
       <div>
         <a href="index.html" target="_blank" class="nav-item" style="color:#047857;">Lihat Website Publik &rarr;</a>
         <button type="button" id="btn-logout" class="btn-logout">Keluar (Logout)</button>
@@ -102,69 +72,41 @@
     </aside>
 
     <main class="main-content">
-      <!-- 1. Dashboard -->
       <div id="panel-dashboard" class="panel-menu">
         <div class="welcome-card">
           <h1>Selamat Datang, Admin Desa</h1>
-          <p>Silakan gunakan layanan yang ada pada area ini dengan mengklik tombol menu pada bagian kiri halaman ini.<br>
-          Anda dapat mengelola permohonan surat warga, menerbitkan berita, menambah produk UMKM, serta mengubah seluruh teks profil, statistik penduduk, hingga rincian APBDes.</p>
+          <p style="font-size:14px; color:#64748b;">Pilih menu di sebelah kiri untuk mengelola layanan surat otomatis, berita, UMKM, dan profil desa.</p>
         </div>
       </div>
 
-      <!-- 2. Layanan Surat -->
       <div id="panel-surat" class="panel-menu hidden">
         <div class="card" style="overflow-x:auto;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-            <h2 style="margin:0; border:none; padding:0;">Daftar Permohonan Surat &amp; Pengaduan Warga</h2>
-            <button type="button" onclick="muatArsipSurat()" class="btn-sm" style="background:#e2e8f0; color:#334155; padding:8px 14px;">Refresh Data &amp; Status PDF</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="margin:0; border:none; padding:0;">Permohonan Masuk Warga</h2>
+            <button type="button" onclick="muatLayanan(); muatArsipSurat();" class="btn-sm btn-blue">Refresh Status PDF</button>
           </div>
           <table>
-            <thead>
-              <tr>
-                <th>Pemohon &amp; NIK</th>
-                <th>Layanan</th>
-                <th>Keterangan</th>
-                <th>No. WA</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tabel-layanan">
-              <tr><td colspan="5">Memuat data...</td></tr>
-            </tbody>
+            <thead><tr><th>Pemohon &amp; NIK</th><th>Layanan</th><th>Keterangan</th><th>No. WA</th><th>Aksi</th></tr></thead>
+            <tbody id="tabel-layanan"><tr><td colspan="5">Memuat...</td></tr></tbody>
           </table>
         </div>
 
         <div class="card" style="overflow-x:auto;">
-          <h2>Arsip Surat Keterangan Diterbitkan (PDF Otomatis)</h2>
+          <h2>Arsip Surat Diterbitkan (PDF Otomatis)</h2>
           <table>
-            <thead>
-              <tr>
-                <th>No. Surat</th>
-                <th>Pemohon &amp; NIK</th>
-                <th>Jenis Surat</th>
-                <th>Status PDF</th>
-                <th>Unduh &amp; Kirim WA</th>
-              </tr>
-            </thead>
-            <tbody id="tabel-arsip-surat">
-              <tr><td colspan="5">Memuat arsip surat...</td></tr>
-            </tbody>
+            <thead><tr><th>No. Surat</th><th>Pemohon &amp; NIK</th><th>Jenis Surat</th><th>Status</th><th>Unduh &amp; Kirim WA</th></tr></thead>
+            <tbody id="tabel-arsip-surat"><tr><td colspan="5">Memuat...</td></tr></tbody>
           </table>
         </div>
       </div>
 
-      <!-- 3. Berita -->
       <div id="panel-berita" class="panel-menu hidden">
         <div class="card">
           <h2>Terbitkan Berita Baru</h2>
           <form id="form-berita">
             <div class="form-group"><label>Judul Berita</label><input type="text" id="judul_berita" required></div>
             <div class="form-group"><label>Kategori</label>
-              <select id="kategori_berita">
-                <option value="Berita Desa">Berita Desa</option>
-                <option value="Pengumuman">Pengumuman</option>
-                <option value="Kegiatan">Kegiatan</option>
-              </select>
+              <select id="kategori_berita"><option value="Berita Desa">Berita Desa</option><option value="Pengumuman">Pengumuman</option><option value="Kegiatan">Kegiatan</option></select>
             </div>
             <div class="form-group"><label>Isi Berita</label><textarea id="isi_berita" rows="4" required></textarea></div>
             <button type="submit" class="btn-save">Publikasikan Berita</button>
@@ -172,17 +114,37 @@
         </div>
         <div class="card" style="overflow-x:auto;">
           <h2>Daftar Berita Terbit</h2>
-          <table>
-            <thead><tr><th>Judul Berita</th><th>Aksi</th></tr></thead>
-            <tbody id="tabel-berita"><tr><td colspan="2">Memuat...</td></tr></tbody>
-          </table>
+          <table><thead><tr><th>Judul</th><th>Aksi</th></tr></thead><tbody id="tabel-berita"></tbody></table>
         </div>
       </div>
 
-      <!-- 4. UMKM -->
       <div id="panel-umkm" class="panel-menu hidden">
         <div class="card">
-          <h2>Tambah Produk UMKM Warga</h2>
+          <h2>Tambah Produk UMKM</h2>
           <form id="form-umkm">
             <div class="grid-2">
               <div class="form-group"><label>Nama Produk</label><input type="text" id="nama_produk" required></div>
+              <div class="form-group"><label>Pemilik</label><input type="text" id="pemilik_umkm" required></div>
+              <div class="form-group"><label>Harga</label><input type="number" id="harga_umkm" required></div>
+              <div class="form-group"><label>No. WA</label><input type="text" id="wa_umkm" required></div>
+            </div>
+            <div class="form-group"><label>Link Foto (Opsional)</label><input type="url" id="foto_umkm"></div>
+            <button type="submit" class="btn-save">Simpan Produk</button>
+          </form>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <h2>Daftar Produk UMKM</h2>
+          <table><thead><tr><th>Produk</th><th>Harga</th><th>Aksi</th></tr></thead><tbody id="tabel-umkm"></tbody></table>
+        </div>
+      </div>
+
+      <div id="panel-beranda" class="panel-menu hidden">
+        <div class="card">
+          <h2>Pengaturan Beranda &amp; Kontak</h2>
+          <form class="form-pengaturan">
+            <div class="form-group"><label>Nama Pemerintah Desa</label><input type="text" data-kunci="nama_desa"></div>
+            <div class="form-group"><label>Judul Utama (Hero)</label><input type="text" data-kunci="slogan_hero"></div>
+            <div class="form-group"><label>Deskripsi Beranda</label><textarea rows="3" data-kunci="deskripsi_hero"></textarea></div>
+            <div class="form-group"><label>Alamat Kantor</label><input type="text" data-kunci="alamat_kantor"></div>
+            <div class="form-group"><label>Jam Pelayanan</label><input type="text" data-kunci="jam_layanan"></div>
+            <div class="form-group"><label>Email Desa</label><input type="email" data-kunci="email_desa"></div>
