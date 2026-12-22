@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel - Sistem Informasi Desa</title>
-  <script>
-    document.write('<scr' + 'ipt src="https://cdn.' + 'jsdelivr.net/npm/@supabase/' + 'supabase-js@2"></scr' + 'ipt>');
-  </script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; background-color: #f4f6f9; color: #1e293b; }
@@ -86,20 +84,20 @@
       <div>
         <div style="font-weight:800; font-size:17px; color:#065f46; padding:6px 12px;">ADMIN DESA</div>
         <div class="sidebar-group">FITUR UTAMA</div>
-        <button class="nav-item active" onclick="pindahMenu('panel-dashboard', this)">Dashboard</button>
-        <button class="nav-item" onclick="pindahMenu('panel-surat', this); muatArsipSurat();">Layanan Surat</button>
-        <button class="nav-item" onclick="pindahMenu('panel-berita', this)">Berita & Blog</button>
-        <button class="nav-item" onclick="pindahMenu('panel-umkm', this)">Produk UMKM</button>
+        <button type="button" class="nav-item active" onclick="pindahMenu('panel-dashboard', this)">Dashboard</button>
+        <button type="button" class="nav-item" onclick="pindahMenu('panel-surat', this); muatArsipSurat();">Layanan Surat</button>
+        <button type="button" class="nav-item" onclick="pindahMenu('panel-berita', this)">Berita & Blog</button>
+        <button type="button" class="nav-item" onclick="pindahMenu('panel-umkm', this)">Produk UMKM</button>
 
         <div class="sidebar-group">EDIT HALAMAN WEB</div>
-        <button class="nav-item" onclick="pindahMenu('panel-beranda', this)">Beranda & Kontak</button>
-        <button class="nav-item" onclick="pindahMenu('panel-profil', this)">Profil & Perangkat</button>
-        <button class="nav-item" onclick="pindahMenu('panel-apbdes', this)">Statistik & APBDes</button>
+        <button type="button" class="nav-item" onclick="pindahMenu('panel-beranda', this)">Beranda & Kontak</button>
+        <button type="button" class="nav-item" onclick="pindahMenu('panel-profil', this)">Profil & Perangkat</button>
+        <button type="button" class="nav-item" onclick="pindahMenu('panel-apbdes', this)">Statistik & APBDes</button>
       </div>
 
       <div>
         <a href="index.html" target="_blank" class="nav-item" style="color:#047857;">Lihat Website Publik &rarr;</a>
-        <button id="btn-logout" class="btn-logout">Keluar (Logout)</button>
+        <button type="button" id="btn-logout" class="btn-logout">Keluar (Logout)</button>
       </div>
     </aside>
 
@@ -118,7 +116,7 @@
         <div class="card" style="overflow-x:auto;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
             <h2 style="margin:0; border:none; padding:0;">Daftar Permohonan Surat & Pengaduan Warga</h2>
-            <button onclick="muatArsipSurat()" class="btn-sm" style="background:#e2e8f0; color:#334155; padding:8px 14px;">Refresh Data & Status PDF</button>
+            <button type="button" onclick="muatArsipSurat()" class="btn-sm" style="background:#e2e8f0; color:#334155; padding:8px 14px;">Refresh Data & Status PDF</button>
           </div>
           <table>
             <thead>
@@ -188,4 +186,3 @@
           <form id="form-umkm">
             <div class="grid-2">
               <div class="form-group"><label>Nama Produk</label><input type="text" id="nama_produk" required></div>
-              <div class="form-group"><label>Nama Pemilik</label><input type="text" id="pemilik_umkm" required></div>
