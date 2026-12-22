@@ -4,32 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profil Desa - Pemerintah Desa</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
-    nav { background-color: #065f46; color: white; padding: 16px 24px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { font-weight: 800; font-size: 18px; color: #ffffff; text-decoration: none; }
-    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
-    .nav-links a { color: #ffffff; text-decoration: none; font-weight: 600; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: #fcd34d; }
-    .nav-links a.btn-nav { background-color: #fbbf24; color: #064e3b; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
-    .page-header { background: linear-gradient(135deg, #064e3b, #047857); color: white; padding: 48px 24px; }
-    .page-header-inner { max-width: 1100px; margin: 0 auto; }
-    .page-header h1 { font-size: 30px; font-weight: 800; }
-    .page-header p { color: #d1fae5; margin-top: 6px; font-size: 15px; }
-    .section { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 24px; }
-    .card { background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 26px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card h2 { font-size: 20px; color: #065f46; margin-bottom: 12px; }
-    .card p { font-size: 14px; color: #475569; margin-bottom: 12px; }
-    .card ul { padding-left: 20px; color: #475569; font-size: 14px; }
-    .card li { margin-bottom: 8px; }
-    .staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
-    .staff-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
-    .staff-role { font-size: 12px; font-weight: 700; color: #047857; text-transform: uppercase; }
-    .staff-name { font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 4px; }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -57,9 +32,9 @@
   <section class="section">
     <div class="two-col">
       <div class="card">
-        <h2>Tentang Desa Kami</h2>
-        <p>Desa kami merupakan wilayah agraris dan sentra ekonomi kerakyatan yang terus berinovasi dalam pelayanan publik berbasis digital.</p>
-        <p><strong>Batas Wilayah:</strong></p>
+        <h2 class="section-title">Tentang Desa Kami</h2>
+        <p style="margin-bottom:12px;">Desa kami merupakan wilayah agraris dan sentra ekonomi kerakyatan yang terus berinovasi dalam pelayanan publik berbasis digital.</p>
+        <p style="margin-bottom:8px;"><strong>Batas Wilayah:</strong></p>
         <ul>
           <li><strong>Sebelah Utara:</strong> Desa Tetangga Utara</li>
           <li><strong>Sebelah Selatan:</strong> Desa Tetangga Selatan</li>
@@ -70,8 +45,8 @@
       </div>
 
       <div class="card">
-        <h2>Visi & Misi</h2>
-        <p style="font-style:italic; color:#065f46; font-weight:600;">"Terwujudnya Desa yang Mandiri, Sejahtera, Transparan, dan Berdaya Saing Melalui Pelayanan Digital."</p>
+        <h2 class="section-title">Visi & Misi</h2>
+        <p style="font-style:italic; color:#065f46; font-weight:600; margin-bottom:12px;">"Terwujudnya Desa yang Mandiri, Sejahtera, Transparan, dan Berdaya Saing Melalui Pelayanan Digital."</p>
         <ul>
           <li>Menyelenggarakan tata kelola pemerintahan desa yang bersih, cepat, dan transparan.</li>
           <li>Meningkatkan pembangunan infrastruktur dasar yang merata di seluruh dusun/RW.</li>
@@ -82,38 +57,19 @@
     </div>
 
     <div class="card">
-      <h2>Struktur Organisasi Pemerintah Desa</h2>
+      <h2 class="section-title">Struktur Organisasi Pemerintah Desa</h2>
       <div class="staff-grid">
-        <div class="staff-item">
-          <div class="staff-role">Kepala Desa</div>
-          <div class="staff-name">Nama Kepala Desa</div>
-        </div>
-        <div class="staff-item">
-          <div class="staff-role">Sekretaris Desa</div>
-          <div class="staff-name">Nama Sekretaris Desa</div>
-        </div>
-        <div class="staff-item">
-          <div class="staff-role">Kaur Keuangan</div>
-          <div class="staff-name">Nama Kaur Keuangan</div>
-        </div>
-        <div class="staff-item">
-          <div class="staff-role">Kaur Tata Usaha & Umum</div>
-          <div class="staff-name">Nama Kaur Umum</div>
-        </div>
-        <div class="staff-item">
-          <div class="staff-role">Kasi Pemerintahan</div>
-          <div class="staff-name">Nama Kasi Pemerintahan</div>
-        </div>
-        <div class="staff-item">
-          <div class="staff-role">Kasi Kesejahteraan & Pelayanan</div>
-          <div class="staff-name">Nama Kasi Pelayanan</div>
-        </div>
+        <div class="staff-item"><div class="staff-role">Kepala Desa</div><div class="staff-name">Nama Kepala Desa</div></div>
+        <div class="staff-item"><div class="staff-role">Sekretaris Desa</div><div class="staff-name">Nama Sekretaris Desa</div></div>
+        <div class="staff-item"><div class="staff-role">Kaur Keuangan</div><div class="staff-name">Nama Kaur Keuangan</div></div>
+        <div class="staff-item"><div class="staff-role">Kaur Tata Usaha & Umum</div><div class="staff-name">Nama Kaur Umum</div></div>
+        <div class="staff-item"><div class="staff-role">Kasi Pemerintahan</div><div class="staff-name">Nama Kasi Pemerintahan</div></div>
+        <div class="staff-item"><div class="staff-role">Kasi Kesejahteraan & Pelayanan</div><div class="staff-name">Nama Kasi Pelayanan</div></div>
       </div>
     </div>
   </section>
 
   <div id="footer-desa"></div>
   <script src="js/footer.js"></script>
-
 </body>
 </html>
